@@ -1,9 +1,45 @@
-NOVÉ VE v77
-- Dnes → nová dlaždice „Mluv s AI“ (na místě dřívější dlaždice Poslech vět). Otevře panel s textem pro hlasový chat: prompt pro AI (úroveň z Nastavení → Moje úroveň) a seznam slov „anglicky – česky | ukázková věta“. Slova: dnešní nová slova + slova k opakování, nejvýš 10; když žádná nejsou, použije se 10 naposledy procvičovaných. Slovo bez ukázkové věty dostane pokyn, ať AI větu vymyslí. Konverzace probíhá anglicky, souhrn chyb na konci česky.
-- Tlačítka: „Kopírovat“ (schránka, s náhradním způsobem pro starší prohlížeče) a „Sdílet“ (systémová nabídka sdílení – na iPhonu a Macu; kde není, tlačítko se neukáže). Aplikace nic neodesílá, text jen předá.
-- Kartičky „Nová slova“ ve stavu „Hotovo!“: odkaz „🗣️ Procvič mluvení s AI“.
-- Dlaždice „Poslech“ teď otevře výběr zespodu: „Bez rukou“ (dosavadní Poslech bez rukou) nebo „Poslech vět“ (cvičení z v61) + Zrušit. Samotná cvičení se nemění.
-- Zobrazí se „Co je nového“.
+Anglické kartičky – verze v77
+
+CO NAHRÁT NA GITHUB: index.html a sw.js (oba spolu, do stejné složky jako dosud).
+
+JEDNOU NASTAVIT V SUPABASE (pro v76/v77)
+1) SQL Editor → New query → vlož celý soubor supabase_word_requests.sql → Run.
+   Bez toho nefungují návrhy slov (tabulka word_requests v balíčku v76 chyběla). Skript je bezpečné spustit znovu.
+2) Edge Functions → tts → Settings (Details) → zapnout „Verify JWT“ (Enforce JWT verification) → Save.
+   Aplikace od v77 posílá hlasům Google přihlašovací token; po zapnutí už funkci nepůjde volat bez přihlášení
+   (dřív ji mohl kdokoli s veřejným klíčem z index.html použít a čerpat placený Google TTS).
+3) Volitelně v Google Cloud Console nastavit kvótu / rozpočtové upozornění pro Text-to-Speech.
+
+NOVÉ VE v77 (opravy po kontrole v76)
+- Synchronizace hodnocení (Umím/Neumím): posílají se jen změněná slova (dřív se při každém klepnutí posílala všechna
+  a přepisovala novější hodnocení z jiného zařízení). Hodnocení se nově ukládá podle slova ve stavu účtu (user_state.grades);
+  na každém slově vyhrává novější změna. Stará tabulka card_progress je podle pořadového čísla slova, které se od v55
+  přidáváním slov posunulo – načte se už jen u účtu, který ještě hodnocení ve stavu účtu nemá.
+- Odhlásit a smazat data: smaže se až po ověřeném odeslání všech změn; když odeslání selže, nic se nesmaže a ukáže se hláška.
+  Maže se i seznam navržených slov.
+- Odhlášení odhlásí jen toto zařízení (dřív všechna); po odhlášení zmizí správcovský seznam návrhů. Odhlášení z jiného důvodu
+  (vypršení přihlášení) se v aplikaci projeví hned.
+- Hlasy Google jen pro přihlášené (s tokenem). Uložené nahrávky se drží na max. 3 000 (nejstarší se mažou).
+- Poslech se zamčenou obrazovkou: skládá max. 60 slov najednou (méně paměti v iPhonu), na konci nabídne pokračovat dalšími;
+  ovládání na zamčené obrazovce se po zavření poslechu uvolní; slovní spojení se vybírá pevně (stejné nahrávky se nestahují znovu).
+- Šipky a mezerník už neohodnotí kartičku schovanou pod otevřeným cvičením.
+- Procvičovací kvíz se už nepočítá jako dnešní Kvíz dne. Import zálohy zachová hvězdičky (oblíbená) a plán opakování.
+- Navržená slova se pamatují zvlášť pro každý účet. Srozumitelné hlášky u návrhu slova (denní limit, vypršelé přihlášení).
+- Pokrok a „další opakování“ počítají jen slova, která v aplikaci opravdu jsou.
+- Návrat do aplikace během poslechu nebo otevřeného cvičení už nenačte stránku znovu.
+- Název aplikace na ploše (manifest) byl rozsypaný – opraveno na „Anglické kartičky – 2 000 slovíček“ / „Kartičky EN“.
+- Lekce sloves:
+  · B (Překlad vět): uzná se jen věta se správným 2. tvarem a alespoň polovinou slov vzoru (dřív stačilo napsat jen sloveso).
+  · Opraveno -ing (beginning, forgetting, stopping…), show/showed a forbid/forbad jako další správné tvary, bear: born se v režimu
+    tří tvarů neuznává jako 3. tvar „have …“, lie a hang se nepovažují za pravidelná.
+  · Tvary (A): při jednom prázdném políčku se ukáže „Vyplň obě políčka“ a odpověď se nepočítá.
+  · C (zápor): uzná se i „didn't go“ / „did not go“. F (Spoj tvary): chyba se zapíše ke správnému slovesu.
+  · „Začít znovu“ a přepnutí režimu mažou jen aktuální kolo; vlastní výběr sloves z Moje chyby jde znovu vybrat.
+  · Opraveny překlady vět (steal, think, bear, bend, mean, smell) a neutrální tvary poznámek; vypnutá autokorekce v políčkách.
+  · Telefon otočený na šířku už neukazuje hlasové odpovědi.
+- sw.js: CACHE_VERSION karticky-v90, verze v.77.
+
+NEZMĚNĚNO (vědomě): 🔊 ve cvičení přečte tvar před kontrolou (slouží jako nápověda); zastavení diktování Enterem (jen Mac).
 
 NOVÉ VE v76
 - Návrhy slov pro všechny: ve Slovníku, když hledané slovo chybí, přihlášený uživatel klepne na „＋ Navrhnout slovo“. Uloží se jen anglické slovo (malými písmeny) do Supabase tabulky word_requests (max. 20 denně na uživatele, stejné slovo od stejného uživatele jen jednou). Nepřihlášený uživatel vidí výzvu k přihlášení.
@@ -163,8 +199,6 @@ NOVÉ VE v46
   test: "pass a test" = složit test (+ věta o řidičské zkoušce); work: "začíná pracovat v devět";
   between: "mezi jednou a druhou hodinou"; arm: "pod paží"; common: "in common" = společné.
 
-Anglické kartičky – verze v45
-
 NOVÉ VE v45
 - Kontrola slovíček: opraveny 4 nálezy. service (nový překlad „služba; obsluha“, česká věta „Obsluha je tady velmi dobrá.“), age (nová věta „He started school at the age of six.“ včetně výslovnosti a překladu; výslovnost věty NEJISTÉ – ověř), long (česká věta „Na nádraží je to dlouhá cesta.“), miss (do překladu přidáno „stýskat se“).
 - sw.js: CACHE_VERSION karticky-v58, verze v.45.
@@ -273,7 +307,8 @@ NOVÉ VE v27
 - Kvíz, Diktát a Rozhovory: tlačítko Další / Zkontrolovat / Další replika je vždy vidět dole – už není schované pod okrajem.
 - Záhlaví těchto obrazovek je na telefonu v jednom řádku (nadpis vlevo, tlačítko Zpět vpravo) – víc místa pro otázku.
 
-VE v26- iPhone: stránka se už nedá posunout do strany – Kvíz, Rozhovory, spodní lišta ani karty se neuseknou vpravo
+VE v26
+- iPhone: stránka se už nedá posunout do strany – Kvíz, Rozhovory, spodní lišta ani karty se neuseknou vpravo
   (projevovalo se hlavně při zvětšení stránky v Safari přes aA).
 - Dnešní plán: u hotové položky je jen zaškrtnutí (dřív se ikona kreslila přes zaškrtnutí).
 
