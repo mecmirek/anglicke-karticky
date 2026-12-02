@@ -494,7 +494,7 @@ html{overscroll-behavior-y:none}html.no-scroll,html.no-scroll body{overflow:hidd
 /* v66: na rubu kartičky se číslo kartičky nezobrazuje (je na líci) – dlouhý slovní druh („podstatné jméno / sloveso“) se s ním už nepřekrývá a kartička se nezvětší. */
 .side.back>.counter{display:none}
 #dlgBody #dlgNext,#dlgBody section.quiz-card,#dlgBody .bubble-row{scroll-margin-bottom:96px}
-</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.77</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
+</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.78</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
 <div class="lesson-launch"><button type="button" class="primary" id="openIrregularLesson">📘 Otevřít lekci nepravidelných sloves</button></div>
 <div id="irregularLessonOverlay" class="lesson-overlay" hidden role="dialog" aria-modal="false" aria-label="Lekce nepravidelných sloves">
   <div class="lesson-overlay-bar irregular-outer-bar"><strong>Angličtina A2 – nepravidelná slovesa</strong><button type="button" id="closeIrregularLesson">← Zpět</button></div>
@@ -1841,6 +1841,7 @@ function speechLang(){try{const a=(JSON.parse(localStorage.getItem("engcards1000
   </div>
   <div class="week-card">
   <button type="button" class="link-btn hidden" id="adminProposals" style="margin:0 0 10px">📬 Návrhy slov od uživatelů</button>
+  <p class="note hidden" id="adminTtsPending" style="margin:0 0 10px"></p>
   <p class="note hidden" id="placementHint" style="margin:0 0 10px">Část slov už možná znáš. <button type="button" class="link-btn" id="openPlacement">Vstupní test (3 min)</button> je přeskočí.</p>
   <div class="week" id="todayWeek"></div>
   <div class="today-path"><span>Cesta k 2 000</span><div class="bar"><span id="pathBar"></span></div><span id="pathInfo">0 naučených</span></div>
@@ -1903,6 +1904,7 @@ function speechLang(){try{const a=(JSON.parse(localStorage.getItem("engcards1000
     <label class="listen-field">Druhý hlas – Rozhovory (druhá postava) a střídání hlasů<span class="voice-pick"><select id="voiceB"></select><button type="button" class="audio-btn extra-audio" data-try="B" aria-label="Ukázka druhého hlasu">▶</button></span></label>
     <label class="listen-field">Český hlas (Poslech bez rukou)<span class="voice-pick"><select id="voiceCs"></select><button type="button" class="audio-btn extra-audio" data-try="cs" aria-label="Ukázka českého hlasu">▶</button></span></label>
     <label class="listen-check"><input type="checkbox" id="voiceCloud" checked> Kvalitní hlasy Google (Algenib, druhý hlas Laomedeia, čeština Laomedeia) – potřebují internet; co jednou zazní, hraje i offline. Bez internetu mluví hlas iPhonu.</label>
+    <p class="note hidden" id="ttsPendingNote" style="margin:4px 0 0">Hlasy Google pro tvůj účet čekají na schválení správcem. Zatím mluví hlas tvého zařízení.</p>
     <label class="listen-check"><input type="checkbox" id="voiceRotate"> Střídat hlasy v Poslechu a Diktátu – hlavní hlas, druhý hlas a další hlasy přízvuku (zvykneš si na různé mluvčí)</label>
   </div>
   <details class="voice-help"><summary>Jak získat přirozenější hlasy</summary>
@@ -2199,10 +2201,11 @@ function mergeState(a,b){b=b&&typeof b==='object'?b:{};const out={v:1};
  out.level=newerOf(a.level,b.level);
  const today=todayKey(),na=a.newWords||{},nb=b.newWords||{};
  out.newWords=na.date===today&&nb.date===today?{date:today,list:[...new Set([...(nb.list||[]),...(na.list||[])])]}:(nb.date===today?nb:na);
- out.srs={...(b.srs||{})};for(const [w,s] of Object.entries(a.srs||{})){const r=out.srs[w];if(!r||((s&&s.t)||0)>=((r&&r.t)||0))out.srs[w]=s;}
+ // v78: při stejném čase změny (i u slov bez času) vyhrává stav v účtu – obě zařízení tak mají stejný plán.
+ out.srs={...(b.srs||{})};for(const [w,s] of Object.entries(a.srs||{})){const r=out.srs[w];if(!r||((s&&s.t)||0)>((r&&r.t)||0))out.srs[w]=s;}
  // v77: hodnocení (Umím/Neumím) podle slova – u každého slova vyhrává strana s novějším plánem opakování (srs.t).
  // Tabulka card_progress je podle pořadového čísla slova, které se při přidávání slov měnilo.
- out.grades={...(b.grades||{})};for(const [w,g] of Object.entries(a.grades||{})){if(!(w in out.grades)){out.grades[w]=g;continue;}const ta=(a.srs&&a.srs[w]&&a.srs[w].t)||0,tb=(b.srs&&b.srs[w]&&b.srs[w].t)||0;if(ta>=tb)out.grades[w]=g;}
+ out.grades={...(b.grades||{})};for(const [w,g] of Object.entries(a.grades||{})){if(!(w in out.grades)){out.grades[w]=g;continue;}const ta=(a.srs&&a.srs[w]&&a.srs[w].t)||0,tb=(b.srs&&b.srs[w]&&b.srs[w].t)||0;if(ta>tb)out.grades[w]=g;}
  out.starred={...(b.starred||{})};for(const [w,s] of Object.entries(a.starred||{})){const r=out.starred[w];if(!r||((s&&s.t)||0)>=((r&&r.t)||0))out.starred[w]=s;}
  // Chyby a opakování sloves: u každé položky vyhrává novější změna (i smazání chyby).
  for(const f of ['mistakes','verbSrs','custom']){out[f]={...(b[f]||{})};for(const [k,x] of Object.entries(a[f]||{})){const r=out[f][k];if(!r||((x&&x.t)||0)>=((r&&r.t)||0))out[f][k]=x;}}
@@ -2241,7 +2244,7 @@ async function pullCloudGrades(){
  if(Object.keys(dirty).length)await syncOneCardChanges();
 }
 let lastRefresh=0;
-async function refreshFromCloud(){if(!cloud||!cloudUser||!cloudReady||Date.now()-lastRefresh<15000)return;lastRefresh=Date.now();try{await pullCloudGrades();await syncUserState();await loadVerbPracticeHistory();}catch(e){}}
+async function refreshFromCloud(){if(!cloud||!cloudUser||!cloudReady||Date.now()-lastRefresh<15000)return;lastRefresh=Date.now();try{await pullCloudGrades();await syncUserState();await loadVerbPracticeHistory();checkTtsApproval();}catch(e){}}
 // Po návratu do aplikace (přepnutí z jiného zařízení, odemčení telefonu) se načtou změny.
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshFromCloud();});
 window.addEventListener('focus',()=>refreshFromCloud());
@@ -2288,7 +2291,7 @@ async function loadCloudProgress(user){
   try{const ak=prefsKeyFor(user.id),gp=localStorage.getItem(PREFS_KEY);if(!localStorage.getItem(ak)&&gp){localStorage.setItem(ak,gp);localStorage.removeItem(PREFS_KEY);}}catch(e){}
   switchPrefs(user.id);
   loadDaily();$('dailyCount').value=String(daily.count);$('myLevel').value=daily.level;
-  cloudReady=true;localSave();render();setTimeout(()=>{checkProposals();migrateCustomToProposals();},800);
+  cloudReady=true;localSave();render();setTimeout(()=>{checkProposals();migrateCustomToProposals();checkTtsApproval();},800);
   await syncOneCardChanges();
   await syncVerbPracticeAnswers();
   await loadVerbPracticeHistory();
@@ -2305,7 +2308,7 @@ $('signIn').onclick=()=>handleAuth('signin');$('signUp').onclick=()=>handleAuth(
 // v77: odhlásit jen toto zařízení (dřív se odhlásila všechna a druhé zařízení o tom nevědělo).
 $('signOut').onclick=async()=>{signingOut=true;clearTimeout(stateSyncTimer);if(cloudUser&&cloudReady){try{await syncUserState();}catch(e){}}if(cloud){try{await cloud.auth.signOut({scope:'local'});}catch(e){}}cloudUser=null;cloudReady=false;cloudLoading=false;
  // Po odhlášení se zobrazí postup bez účtu uložený v zařízení; nic se nepřepisuje ani nemaže.
- signingOut=false;$('adminProposals').classList.add('hidden');proposals=[];
+ signingOut=false;$('adminProposals').classList.add('hidden');proposals=[];ttsApproved=null;ttsPendingList=[];updateTtsNotes();
  applyLocalState(readGuestCards());switchPrefs('guest');loadDaily();$('dailyCount').value=String(daily.count);$('myLevel').value=daily.level;verbCloudStats={correct:0,total:0,loaded:false};publishVerbCloudStats();render();
  $('signIn').classList.remove('hidden');$('signUp').classList.remove('hidden');$('signOut').classList.add('hidden');$('signOutWipe').classList.add('hidden');$('changePw').classList.add('hidden');$('newPwBox').classList.add('hidden');$('forgotPw').parentElement.classList.remove('hidden');$('authEmail').disabled=false;$('authPassword').disabled=false;cloudMessage('Odhlášeno. Postup účtu zůstává uložený a po přihlášení se znovu načte; teď se zobrazuje postup bez účtu.');};
 // Odhlásit a smazat z tohoto zařízení všechna data aplikace (účet v Supabase zůstane a po přihlášení se zase stáhne).
@@ -2453,7 +2456,10 @@ async function cloudAudioOk(blob){try{const AC=window.AudioContext||window.webki
 async function cloudFetch(text,voice){const ctl=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>{try{ctl&&ctl.abort();}catch(e){}},8000);
  // v77: hlasy Google jen pro přihlášené a s jejich přihlašovacím tokenem (funkci tts lze v Supabase zavřít pro nepřihlášené).
  if(!cloud||!cloudUser)throw new Error('tts: jen pro přihlášené');let token='';try{const s=await cloud.auth.getSession();token=(s&&s.data&&s.data.session&&s.data.session.access_token)||'';}catch(e){}if(!token)throw new Error('tts: bez přihlášení');
+ // v78: neschválený účet (tabulka tts_allowed) na Google vůbec neposílá – mluví hlas zařízení.
+ if(ttsApproved===false)throw new Error('tts: čeká na schválení');
  let r;try{r=await fetch(supabaseUrl+'/functions/v1/tts',{method:'POST',headers:{'Content-Type':'application/json',apikey:supabaseKey,Authorization:'Bearer '+token},body:JSON.stringify({text,voice}),signal:ctl?ctl.signal:undefined});}finally{clearTimeout(tm);}
+ if(r.status===403){ttsApproved=false;updateTtsNotes();}
  if(!r.ok)throw new Error('tts '+r.status);const j=await r.json();if(!j||!j.audio)throw new Error('no audio');
  const bin=atob(j.audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:'audio/mpeg'});}
 async function cloudGet(text,voice){text=cloudText(text);const url=cloudCacheUrl(text,voice);
@@ -3060,7 +3066,7 @@ function answerPlacement(knows){
 function finishPlacement(){
  const p=placement;p.done=true;const now=Date.now();
  // Známá slova: hodnocení „Umím“ a první opakování za 3–9 dní (rozložené, ať nepřijdou najednou).
- for(const w of p.known){grades[w.word]='known';dirty[w.word]=true;srs[w.word]={box:2,due:now+(3+hashDays(w.word))*864e5};}
+ for(const w of p.known){grades[w.word]='known';dirty[w.word]=true;srs[w.word]={box:2,due:now+(3+hashDays(w.word))*864e5,t:now};}
  daily.placementDone=true;daily.newWords=daily.newWords.filter(x=>!p.known.some(w=>w.word===x));fillNewWords();markActive();saveDaily();save();
  let startLesson=1;while(startLesson<=LESSONS&&p.perLesson[startLesson]&&p.perLesson[startLesson].k===p.perLesson[startLesson].n)startLesson++;
  $('plProgress').style.width='100%';$('plCounter').textContent='Test dokončen';$('plKnown').textContent='';
@@ -3140,6 +3146,22 @@ async function proposeWord(raw){const v=proposeNorm(raw);if(!proposeValid(v)||!c
   msg=`✓ Díky! „${v}“ je navržené – přibude v některé z příštích verzí aplikace.`;}
  catch(err){const em=String((err&&err.message)||'');msg=/daily_limit/i.test(em)?'Dnes už jsi navrhl/a hodně slov (max. 20 denně). Zkus to zítra.':/row-level security|policy|jwt|auth/i.test(em)?'Přihlášení vypršelo – odhlas se a přihlas znovu, pak návrh zopakuj.':'Návrh se nepodařilo odeslat – zkontroluj internet a zkus to znovu.';}
  renderDict();$('dictCount').textContent=msg;}
+// v78: schválení hlasů Google správcem (tabulka tts_allowed). null = nevíme, true/false = stav účtu.
+// Uživatel vidí jen svůj řádek; správce vidí všechny a na obrazovce Dnes počet čekajících.
+var ttsApproved=null,ttsPendingList=[];
+async function checkTtsApproval(){if(!cloud||!cloudUser||!cloudReady){ttsApproved=null;ttsPendingList=[];updateTtsNotes();return;}
+ const uid=cloudUser.id;
+ try{const {data,error}=await cloud.from('tts_allowed').select('user_id,email,approved');if(error)throw error;
+  if(!cloudUser||cloudUser.id!==uid)return;
+  const me=(data||[]).find(r=>r.user_id===uid);ttsApproved=me?!!me.approved:null;
+  ttsPendingList=isAdmin()?(data||[]).filter(r=>!r.approved).map(r=>r.email||'?'):[];}
+ catch(e){ttsPendingList=[];}
+ updateTtsNotes();}
+function updateTtsNotes(){const n=$('ttsPendingNote');if(n)n.classList.toggle('hidden',ttsApproved!==false);
+ const a=$('adminTtsPending');if(!a)return;
+ if(!isAdmin()||!ttsPendingList.length){a.classList.add('hidden');return;}
+ const k=ttsPendingList.length,shown=ttsPendingList.slice(0,3).join(', ')+(k>3?', …':'');
+ a.textContent=`🔊 Hlas Google čeká na schválení: ${k} (${shown}). Schválíš v Supabase → Table Editor → tts_allowed.`;a.classList.remove('hidden');}
 // Správce: počet nových návrhů na obrazovce Dnes + seznam ke zkopírování.
 let proposals=[];
 function isAdmin(){return !!(cloudUser&&cloudReady&&String(cloudUser.email||'').toLowerCase()===ADMIN_EMAIL);}
@@ -3333,8 +3355,10 @@ document.addEventListener('keydown',e=>{
 </script><script>
 /* v42: okno „Co je nového“ – po aktualizaci s výraznými změnami se jednou zobrazí popis. */
 (function(){
- var VER=77,KEY='karticky-seen-ver';
- var NEWS=[{v:77,major:true,items:[
+ var VER=78,KEY='karticky-seen-ver';
+ var NEWS=[{v:78,major:false,items:[
+  'Plán opakování se mezi iPhonem a Macem sjednotí (dřív mohl každé zařízení ukazovat jiný počet slov na řadě). Hlasy Google pro nové účty zapíná správce.'
+ ]},{v:77,major:true,items:[
   'Opravy: hodnocení kartiček se mezi iPhonem a Macem synchronizuje podle slova a už se navzájem nepřepisuje; Odhlásit a smazat nic nesmaže, dokud se změny neodešlou; odhlášení odhlásí jen toto zařízení.',
   'Kvalitní hlasy Google fungují jen po přihlášení (bez přihlášení mluví hlas iPhonu). Poslech se zamčenou obrazovkou poskládá najednou max. 60 položek – pak stačí stisknout Pokračovat.',
   'Slovesa: přesnější hodnocení překladu vět a „borne“ u bear, opravené nabídky ve cvičení Najdi chybu. Šipky na Macu už neohodnotí skrytou kartičku.'

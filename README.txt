@@ -1,4 +1,25 @@
-Anglické kartičky – verze v77
+Anglické kartičky – verze v78
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud).
+
+NOVÉ VE v78 (bez okna „Co je nového“)
+- Hlasy Google jen pro schválené účty: nový účet se v Supabase zapíše do tabulky tts_allowed jako neschválený.
+  Správce ho schválí v Table Editoru (approved = true). Funkce tts kontroluje přihlášení, schválení a denní strop
+  (100 000 znaků pro všechny dohromady, tabulka tts_usage).
+- Neschválený uživatel vidí v Nastavení u hlasů poznámku „čeká na schválení správcem“ a aplikace se ho na Google
+  zbytečně nepokouší posílat (mluví hlas zařízení).
+- Správce (mec.miroslav@icloud.com) vidí na obrazovce Dnes „🔊 Hlas Google čeká na schválení: X (e-maily)“.
+- Synchronizace plánu opakování: když mají iPhone a Mac u slova stejný čas změny (hlavně slova bez času ze
+  Vstupního testu), vyhraje stav uložený v účtu – obě zařízení tak ukazují stejný počet slov na řadě.
+  Vstupní test nově ke slovům zapisuje čas změny.
+
+JEDNOU NASTAVIT V SUPABASE (pro v78) – SQL Editor → New query → Run:
+  grant select on public.tts_allowed to authenticated;
+  create policy "tts_allowed_spravce" on public.tts_allowed for select to authenticated
+    using (lower(auth.jwt() ->> 'email') = 'mec.miroslav@icloud.com');
+
+==============================================================
+Předchozí verze: v77
 
 CO NAHRÁT NA GITHUB: index.html a sw.js (oba spolu, do stejné složky jako dosud).
 
