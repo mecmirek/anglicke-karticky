@@ -501,8 +501,9 @@ html{overscroll-behavior-y:none}html.no-scroll,html.no-scroll body{overflow:hidd
 .reload-btn{font-size:.85rem;padding:3px 10px;border:1px solid var(--line);border-radius:20px;background:none;color:#0f6e56;font-weight:700;white-space:nowrap;min-height:0;line-height:1.3;margin-left:auto;flex:0 0 auto}
 html.dark .reload-btn{color:#5dcaa5}
 @media(max-width:400px){.reload-btn .rl-t{display:none}}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rp-grid button,#rpBox button{min-height:48px;font-weight:650}#rpBox .rp-recording{background:#b4232a;border-color:#b4232a;color:#fff}
 .again-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}.again-row button{font-size:.92rem}
-</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.81</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
+</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.84</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
 <div class="lesson-launch"><button type="button" class="primary" id="openIrregularLesson">📘 Otevřít lekci nepravidelných sloves</button></div>
 <div id="irregularLessonOverlay" class="lesson-overlay" hidden role="dialog" aria-modal="false" aria-label="Lekce nepravidelných sloves">
   <div class="lesson-overlay-bar irregular-outer-bar"><strong>Angličtina A2 – nepravidelná slovesa</strong><button type="button" id="closeIrregularLesson">← Zpět</button></div>
@@ -1931,7 +1932,7 @@ function speechLang(){try{const a=(JSON.parse(localStorage.getItem("engcards1000
 </details>
 <!-- ZMĚNA Fáze 2: dvojjazyčný slovní druh a záložky pro obsah kartičky. -->
 <section class="stage" data-view="cards"><div class="flip" id="flip"><div class="side front"><div class="counter" id="fc">1/1000</div><button type="button" class="star-btn" data-star aria-pressed="false" aria-label="Přidat do oblíbených" title="Přidat do oblíbených">☆</button><div class="pos hidden" data-pos><span class="pos-cs"></span><span class="pos-en"></span></div><div class="word" id="word">TAKE</div><div class="word-ipa-row"><div class="ipa" id="ipa">/teɪk/</div><button type="button" class="audio-btn extra-audio" id="frontWordSpeak" aria-label="Přehrát slovo" title="Přehrát slovo">🔊</button><button type="button" class="audio-btn extra-audio mic-btn" data-mic aria-label="Zkontrolovat mou výslovnost" title="Řekni slovo – aplikace zkontroluje výslovnost">🎤</button></div><p class="mic-result" data-mic-result aria-live="polite"></p><div class="sentence-row" id="frontSentenceRow"><div class="sample" id="sample">I <strong>take</strong> the bus to work.</div><button type="button" class="audio-btn icon-audio" id="frontSpeak" aria-label="Přehrát anglickou větu" title="Přehrát anglickou větu">🔊</button></div><div class="sentence-ipa" id="frontSentenceIpa">/aɪ teɪk ðə bʌs tə wɜːk/</div><p class="hint" id="frontHint">Zkus si význam odhadnout a potom kartičku otoč.</p><div id="reverseQuiz" class="hidden" style="width:100%;max-width:520px;margin:8px 0"><label for="answerInput" style="display:block;text-align:left;font-size:.9rem;color:var(--muted);margin-bottom:5px">Napiš anglický překlad</label><input id="answerInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Anglické slovíčko…" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:12px"><button class="primary" id="checkAnswer" style="margin-top:8px;width:100%">Zkontrolovat odpověď</button><p id="answerFeedback" class="note" aria-live="polite"></p></div><button class="primary" id="turn">Otočit kartičku</button></div>
-<div class="side back"><div class="counter" id="bc">1/1000</div><button type="button" class="star-btn" data-star aria-pressed="false" aria-label="Přidat do oblíbených" title="Přidat do oblíbených">☆</button><div class="pos hidden" data-pos><span class="pos-cs"></span><span class="pos-en"></span></div><div class="word" id="bw">TAKE</div><div class="word-ipa-row"><div class="ipa word-ipa-back" id="bipa">/teɪk/</div><button type="button" class="audio-btn extra-audio" id="backWordSpeak" aria-label="Přehrát slovo" title="Přehrát slovo">🔊</button><button type="button" class="audio-btn extra-audio mic-btn" data-mic aria-label="Zkontrolovat mou výslovnost" title="Řekni slovo – aplikace zkontroluje výslovnost">🎤</button></div><p class="mic-result" data-mic-result aria-live="polite"></p><div class="meaning" id="meaning">vzít; brát</div><div class="card-tabs" role="tablist" aria-label="Informace o slovíčku"><button type="button" class="card-tab active" data-card-tab="example" role="tab" aria-selected="true">Příklad</button><button type="button" class="card-tab" data-card-tab="extra" role="tab" aria-selected="false">Další významy</button><button type="button" class="card-tab" data-card-tab="colloc" role="tab" aria-selected="false">Spojení</button></div><div class="card-tab-panel" data-card-panel="example"><div class="main-example"><div class="sentence-row"><div class="sentence-en" id="backSentence">I take the bus to work.</div><button type="button" class="audio-btn icon-audio" id="backSpeak" aria-label="Přehrát anglickou větu" title="Přehrát anglickou větu">🔊</button></div><div class="sentence-ipa" id="backSentenceIpa">/aɪ teɪk ðə bʌs tə wɜːk/</div><div class="sentencecs" id="scs">Jezdím do práce autobusem.</div><button type="button" class="link-btn hidden" id="showTr">Ukázat překlad</button></div><div class="focus-meaning hidden" id="focusMeaning"></div></div><div class="card-tab-panel hidden" data-card-panel="extra"><div class="extra-examples hidden" id="extraExamples"></div></div><div class="card-tab-panel hidden" data-card-panel="colloc"><div class="colloc hidden" id="colloc"></div></div><p class="hint">Jak dobře znáš tohle slovo?</p><div class="actions"><button class="good" data-grade="known">✓ Umím</button><button class="bad" data-grade="review">✗ Neumím</button></div></div></div></section>
+<div class="side back"><div class="counter" id="bc">1/1000</div><button type="button" class="star-btn" data-star aria-pressed="false" aria-label="Přidat do oblíbených" title="Přidat do oblíbených">☆</button><div class="pos hidden" data-pos><span class="pos-cs"></span><span class="pos-en"></span></div><div class="word" id="bw">TAKE</div><div class="word-ipa-row"><div class="ipa word-ipa-back" id="bipa">/teɪk/</div><button type="button" class="audio-btn extra-audio" id="backWordSpeak" aria-label="Přehrát slovo" title="Přehrát slovo">🔊</button><button type="button" class="audio-btn extra-audio mic-btn" data-mic aria-label="Zkontrolovat mou výslovnost" title="Řekni slovo – aplikace zkontroluje výslovnost">🎤</button></div><p class="mic-result" data-mic-result aria-live="polite"></p><div class="meaning" id="meaning">vzít; brát</div><div class="card-tabs" role="tablist" aria-label="Informace o slovíčku"><button type="button" class="card-tab active" data-card-tab="example" role="tab" aria-selected="true">Příklad</button><button type="button" class="card-tab" data-card-tab="extra" role="tab" aria-selected="false">Další významy</button><button type="button" class="card-tab" data-card-tab="colloc" role="tab" aria-selected="false">Spojení</button></div><div class="card-tab-panel" data-card-panel="example"><div class="main-example"><div class="sentence-row"><div class="sentence-en" id="backSentence">I take the bus to work.</div><button type="button" class="audio-btn icon-audio" id="backSpeak" aria-label="Přehrát anglickou větu" title="Přehrát anglickou větu">🔊</button><button type="button" class="audio-btn icon-audio" id="backRepeat" aria-label="Opakuj po mně – nahraj se" title="Opakuj po mně – nahraj se">🎙</button></div><div class="sentence-ipa" id="backSentenceIpa">/aɪ teɪk ðə bʌs tə wɜːk/</div><div class="sentencecs" id="scs">Jezdím do práce autobusem.</div><button type="button" class="link-btn hidden" id="showTr">Ukázat překlad</button></div><div class="focus-meaning hidden" id="focusMeaning"></div></div><div class="card-tab-panel hidden" data-card-panel="extra"><div class="extra-examples hidden" id="extraExamples"></div></div><div class="card-tab-panel hidden" data-card-panel="colloc"><div class="colloc hidden" id="colloc"></div></div><p class="hint">Jak dobře znáš tohle slovo?</p><div class="actions"><button class="good" data-grade="known">✓ Umím</button><button class="bad" data-grade="review">✗ Neumím</button></div></div></div></section>
 <section class="panel nav" data-view="cards"><button id="prev" title="Předchozí kartička">← Zpět</button><button id="repeat" title="Opakovat lekci od začátku">↺ Znovu</button><button class="primary" id="next">Další →</button><span class="note kbd-hint">Klávesy: mezerník otočí kartičku · → Umím · ← Neumím</span><p id="listNote" class="note" aria-live="polite" style="flex-basis:100%;margin:4px 0 0"></p></section>
 <div class="lower"><section class="panel" data-view="none"><h2 style="font-size:1.1rem;margin:0 0 8px">Přehled znalostí</h2><div class="stats"><span>✓ <b id="known">0</b> umím</span><span>✗ <b id="rev">0</b> neumím</span></div><div id="list" class="wordlist"></div></section><section class="panel" data-view="settings"><h2 style="font-size:1.1rem;margin:0 0 8px">Záloha výsledků</h2><p class="note">Export uloží celý tvůj postup do jednoho souboru: hodnocení, plán opakování, hvězdičky, denní dávku, výsledky kvízů a jméno. Importem ho přeneseš do jiného zařízení. Po přihlášení se hodnocení navíc synchronizuje online.</p><div class="actions"><button id="export">Export výsledků</button><button id="importBtn">Import výsledků</button><input id="file" class="hidden" type="file" accept="application/json"></div><p id="status" class="note"></p><p class="note">Všech 20 lekcí má český význam, vzorovou větu s českým překladem a britský IPA přepis slova i celé věty. Tlačítka poslechu používají hlas britské angličtiny dostupný v prohlížeči. Upozornění: obsah všech položek zatím nebyl odborně ověřen. Neověřené nebo nejasné významy budeme kontrolovat postupně; nebudeme je doplňovat odhadem.</p></section></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
@@ -2387,7 +2388,11 @@ let vals=baseGrades(),k=vals.filter(x=>x==='known').length,r=vals.filter(x=>x===
 $('list').innerHTML=base().map(x=>`<button class="chip ${grades[x.word]==='known'?'known':grades[x.word]==='review'?'unknown':''}" data-word="${esc(x.word)}">${grades[x.word]==='known'?'✓ ':grades[x.word]==='review'?'✗ ':''}${esc(x.word)}${starred[x.word]?' ★':''}</button>`).join('');$('status').textContent=`Načteno ${words.length} kartiček. ${cloudUser&&cloudReady?'Online synchronizace je aktivní.':'Lokální záloha je aktivní; pro synchronizaci se přihlas nahoře.'}`}
 $('turn').onclick=()=>{if($('turn').dataset.today){goToday();return;}$('flip').classList.toggle('turned');};// v79: kartička se otáčí jen tlačítkem Otočit (a mezerníkem), ne klepnutím kamkoli na kartičku.
 // Když ohodnocená kartička ze seznamu vypadne (režim „Pouze Neumím“ → „Umím“), na stejné pozici už je další kartička – index se nesmí posunout.
-document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{let w=set()[index];if(!w)return;againNote(w,b.dataset.grade);if(b.dataset.grade==='known'&&srsEarly(w)){markActive();earlyNote(w);}else{grades[w.word]=b.dataset.grade;dirty[w.word]=true;const s=srsGrade(w.word,b.dataset.grade);markActive();save();$('srsNote').textContent=`„${w.word}“ – znovu ${inTime(s.due-Date.now())}`;}let a=set();index=!a.length?0:a.includes(w)?(index+1)%a.length:index%a.length;render()});
+document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{let w=set()[index];if(!w)return;
+ // v83: v Projít znovu se Umím u slova s Neumím uloží hned (jinak by slovo zůstalo Neumím, ale ze seznamu „co jsem nevěděl“ by zmizelo).
+ if(b.dataset.grade==='known'&&srsEarly(w)&&!(mode==='again'&&grades[w.word]==='review')){markActive();earlyNote(w);}else{grades[w.word]=b.dataset.grade;dirty[w.word]=true;const s=srsGrade(w.word,b.dataset.grade);markActive();save();$('srsNote').textContent=`„${w.word}“ – znovu ${inTime(s.due-Date.now())}`;}
+ // Projít znovu si pamatuje skutečný stav slova po hodnocení.
+ againNote(w,grades[w.word]||b.dataset.grade);let a=set();index=!a.length?0:a.includes(w)?(index+1)%a.length:index%a.length;render()});
 $('prev').onclick=()=>{index=Math.max(0,index-1);render()};$('next').onclick=()=>{let a=set();index=a.length?(index+1)%a.length:0;render()};$('repeat').onclick=()=>{index=0;$('mode').value='all';render()};
 $('lesson').onchange=()=>{lesson=+$('lesson').value;lessonT=Date.now();index=0;save();render()};$('mode').onchange=()=>{index=0;render()};$('jump').onchange=()=>{index=+$('jump').value;render()};$('direction').onchange=()=>{render()};$('checkAnswer').onclick=()=>{const w=set()[index];if(!w)return;const raw=$('answerInput').value;if(!raw.trim()){$('answerFeedback').textContent='Nejdřív napiš svůj překlad.';$('answerFeedback').style.color='';return;}const r=judgeAnswer(raw,w);$('answerFeedback').textContent=r.text;$('answerFeedback').style.color=r.color;$('checkAnswer').disabled=true;if(r.ok){gradeTypedKnown(w);typedGraded=w;}};$('answerInput').addEventListener('click',e=>e.stopPropagation());$('answerInput').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();if(e.repeat)return;if(!$('checkAnswer').disabled)$('checkAnswer').click();else advanceAfterTyped();});$('list').onclick=e=>{let b=e.target.closest('[data-word]');if(!b)return;const word=b.dataset.word;let i=set().findIndex(w=>w.word===word);if(i>=0){index=i;render();return;}const item=words.find(w=>w.word===word);const reverse=$('direction').value==='cs-en';let why;if(reverse&&item&&(!item.cs||item.cs==='význam podle kontextu'))why=`„${word}“ zatím nemá český význam, proto se v režimu Česky → anglicky nezobrazuje.`;else if(mode==='due')why=`„${word}“ dnes není na řadě k opakování.`;else if(mode==='review')why=`„${word}“ není mezi slovíčky „Neumím“. Pro zobrazení přepni režim na „Všechna slovíčka lekce“.`;else why=`„${word}“ se v aktuálním režimu nezobrazuje.`;$('listNote').textContent=why;};
 const voiceSelect=$('voiceSelect'),speechRate=$('speechRate'),speechRateValue=$('speechRateValue'),voiceStatus=$('voiceStatus');
@@ -2469,8 +2474,12 @@ async function cloudFetch(text,voice){const ctl=typeof AbortController==='functi
  if(!cloud||!cloudUser)throw new Error('tts: jen pro přihlášené');let token='';try{const s=await cloud.auth.getSession();token=(s&&s.data&&s.data.session&&s.data.session.access_token)||'';}catch(e){}if(!token)throw new Error('tts: bez přihlášení');
  // v78: neschválený účet (tabulka tts_allowed) na Google vůbec neposílá – mluví hlas zařízení.
  if(ttsApproved===false)throw new Error('tts: čeká na schválení');
+ if(Date.now()<ttsPauseUntil)throw new Error('tts: dočasně pozastaveno');
  let r;try{r=await fetch(supabaseUrl+'/functions/v1/tts',{method:'POST',headers:{'Content-Type':'application/json',apikey:supabaseKey,Authorization:'Bearer '+token},body:JSON.stringify({text,voice}),signal:ctl?ctl.signal:undefined});}finally{clearTimeout(tm);}
- if(r.status===403){ttsApproved=false;updateTtsNotes();}
+ // v83: 403 nemusí znamenat neschválený účet (může to být i denní strop) – na 10 min se Google nevolá a stav schválení se ověří v tabulce tts_allowed.
+ // v84: 429 = vyčerpaný denní strop (účet nebo všichni) – na 10 min se Google nevolá, schválení se neověřuje.
+ if(r.status===429)ttsPauseUntil=Date.now()+10*60e3;
+ if(r.status===403){ttsPauseUntil=Date.now()+10*60e3;if(Date.now()-ttsRecheckAt>10*60e3){ttsRecheckAt=Date.now();checkTtsApproval(true);}}
  if(!r.ok)throw new Error('tts '+r.status);const j=await r.json();if(!j||!j.audio)throw new Error('no audio');
  const bin=atob(j.audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:'audio/mpeg'});}
 async function cloudGet(text,voice){text=cloudText(text);const url=cloudCacheUrl(text,voice);
@@ -2976,8 +2985,8 @@ function exItem(type,w){
  return null;}
 function exShort(w){return String(w.cs||'').split(';')[0].replace(/\([^)]*\)/g,'').trim();}
 function openEx(type){ex={type};const info=EX_INFO[type];$('exTitle').textContent=info.title;$('exOverlay').setAttribute('aria-label',info.title);$('exOverlay').hidden=false;document.body.style.overflow='hidden';exShowSetup();}
-function closeEx(){$('exOverlay').hidden=true;document.body.style.overflow='';ex=null;try{window.speechSynthesis.cancel();}catch(e){}render();}
-function exShowSetup(){const type=ex.type,info=EX_INFO[type],c=(prefs.ex||{})[type]||{};ex={type};
+function closeEx(){exFlushPending();$('exOverlay').hidden=true;document.body.style.overflow='';ex=null;try{window.speechSynthesis.cancel();}catch(e){}render();}
+function exShowSetup(){exFlushPending();const type=ex.type,info=EX_INFO[type],c=(prefs.ex||{})[type]||{};ex={type};
  $('exSetup').classList.remove('hidden');$('exRun').classList.add('hidden');$('exDone').classList.add('hidden');$('exCounter').textContent='';$('exScore').textContent='';$('exProgress').style.width='0';
  $('exKind').textContent=info.kind;$('exSrc').value=c.src||'graded';$('exCount').value=String(c.count||10);$('exCountWrap').firstChild.textContent=type==='pairs'?'Počet slov':'Počet otázek';$('exNote').textContent='';$('exStart').focus({preventScroll:true});}
 function exStart(){const type=ex.type,src=$('exSrc').value,count=+$('exCount').value;prefs.ex=prefs.ex||{};prefs.ex[type]={src,count};savePrefs(false);
@@ -3039,7 +3048,9 @@ function exTapPair(side,word){const r=ex.round,w=r.ws.find(x=>x.word===word);if(
  if(en===cs){r.done.add(en.word);exRecord(en,!r.failed.has(en.word));exPaintPairs();speakText(en.word,{voice:rotVoice(0)});
   if(r.done.size===r.ws.length){ex.answered=true;exFbShow(exFbRow('✓ Kolo hotové',true,''),'');}}
  else{r.failed.add(en.word);exPaintPairs();[['en',en],['cs',cs]].forEach(([s,x])=>{const b=$('exPairs').querySelector(`[data-side="${s}"][data-w="${CSS.escape(x.word)}"]`);if(b)b.classList.add('bad');});}}
-function exNext(){if(!ex||!ex.answered)return;if(ex.pending){const pd=ex.pending;ex.pending=null;exRecord(pd.w,pd.ok);}if(ex.i<ex.items.length-1){ex.i++;exShow();}else exFinish();}
+// v82: odpověď čekající na Další (Přelož a vepiš) se zapíše i při zavření cvičení nebo novém kole.
+function exFlushPending(){if(ex&&ex.pending){const pd=ex.pending;ex.pending=null;try{exRecord(pd.w,pd.ok);}catch(e){}}}
+function exNext(){if(!ex||!ex.answered)return;exFlushPending();if(ex.i<ex.items.length-1){ex.i++;exShow();}else exFinish();}
 function exFinish(){$('exRun').classList.add('hidden');const d=$('exDone');d.classList.remove('hidden');$('exProgress').style.width='100%';$('exCounter').textContent=EX_INFO[ex.type].title+' – hotovo';
  const n=ex.total,pct=n?Math.round(ex.correct/n*100):0,wrong=ex.wrong;
  d.innerHTML=`<div class="quiz-question">${pct>=90?'Výborně! 🎉':pct>=70?'Dobrá práce!':'Ještě to chce trénink.'}</div><p class="quiz-sub">${ex.type==='pairs'?'Napoprvé správně':'Správně'} ${ex.correct} z ${n} (${pct} %).${wrong.length?' Chybná slova najdeš i v Mých chybách.':''}</p>`
@@ -3050,23 +3061,49 @@ document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>openEx(b.dataset
 // --- v80: Přelož a vepiš (varianta Slož větu). Kontrola bez ohledu na velká písmena, interpunkci a zkrácené tvary;
 // při neshodě se zvýrazní rozdíly a tlačítko „Měl jsem to správně“ odpověď uzná. Výsledek se zapíše až při Další.
 const EX_CONTR={"can't":"can not","cannot":"can not","won't":"will not","shan't":"shall not","let's":"let us","i'm":"i am"};
-function exNorm(t){let x=' '+String(t||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”„"]/g,' ')+' ';
- x=x.replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ');
- x=x.split(' ').map(w=>{if(EX_CONTR[w])return EX_CONTR[w];
-  let m;if((m=w.match(/^(.+)n't$/)))return m[1]+' not';
-  if((m=w.match(/^(.+)'re$/)))return m[1]+' are';if((m=w.match(/^(.+)'ve$/)))return m[1]+' have';if((m=w.match(/^(.+)'ll$/)))return m[1]+' will';if((m=w.match(/^(.+)'d$/)))return m[1]+' would';
-  if((m=w.match(/^(it|he|she|that|there|what|who|where|here|how)'s$/)))return m[1]+' is';
-  return w.replace(/^'+|'+$/g,'');}).join(' ');
- return x.replace(/\s+/g,' ').trim();}
+// v82: čísla 0–100 a řadové číslovky se porovnávají jako slova (20 = twenty, 1st = first).
+const EX_ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],EX_TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const EX_ORD={'1st':'first','2nd':'second','3rd':'third','4th':'fourth','5th':'fifth','6th':'sixth','7th':'seventh','8th':'eighth','9th':'ninth','10th':'tenth','12th':'twelfth','20th':'twentieth'};
+function exNum(n){if(n<20)return EX_ONES[n];if(n===100)return 'one hundred';return EX_TENS[Math.floor(n/10)]+(n%10?' '+EX_ONES[n%10]:'');}
+// Jedno slovo (bez interpunkce) → normalizovaná slova. „_s“ = 's po zájmenu (is i has), „_d“ = 'd (would i had).
+function exNormWord(w){if(!w)return [];if(EX_CONTR[w])return EX_CONTR[w].split(' ');if(EX_ORD[w])return [EX_ORD[w]];
+ if(/^\d+$/.test(w)){const n=+w;return n<=100?exNum(n).split(' '):[w];}
+ let m;if((m=w.match(/^(.+)n't$/)))return [m[1],'not'];
+ if((m=w.match(/^(.+)'re$/)))return [m[1],'are'];if((m=w.match(/^(.+)'ve$/)))return [m[1],'have'];if((m=w.match(/^(.+)'ll$/)))return [m[1],'will'];if((m=w.match(/^(.+)'d$/)))return [m[1],'_d'];
+ if((m=w.match(/^(it|he|she|that|there|what|who|where|here|how)'s$/)))return [m[1],'_s'];
+ w=w.replace(/^'+|'+$/g,'');return w?[w]:[];}
+// Text → slova tak, jak je napsal autor (d), a k nim normalizovaná slova (n).
+function exToks(t){return String(t||'').replace(/[’‘`]/g,"'").split(/\s+/).filter(Boolean).map(d=>({d,n:d.toLowerCase().replace(/[“”„"]/g,' ').replace(/[^a-z0-9' ]+/g,' ').split(' ').flatMap(exNormWord)}));}
+// 's před got/been je has, 'd před better/been je had, před like/love/prefer/rather would; jinak obojí.
+function exResolve(a){return a.map((x,i)=>{const nx=a[i+1];if(x==='_s'&&(nx==='got'||nx==='been'))return 'has';if(x==='_d'){if(nx==='better'||nx==='been')return 'had';if(['like','love','prefer','rather'].includes(nx))return 'would';}return x;});}
+function exNorm(t){return exResolve(exToks(t).flatMap(x=>x.n)).join(' ');}
+function exEqW(a,b){if(a===b)return true;const amb=(x,y)=>(x==='_s'&&(y==='is'||y==='has'))||(x==='_d'&&(y==='would'||y==='had'));return amb(a,b)||amb(b,a);}
+function exSeqEq(a,b){return a.length===b.length&&a.every((x,i)=>exEqW(x,b[i]));}
+// Přesunutý výraz na začátek / konec věty (Please close the door. = Close the door, please.; Yesterday I… = I… yesterday).
+const EX_MOVE1=new Set(['please','today','yesterday','tomorrow','tonight','now','then','sometimes','usually','later','soon','maybe','perhaps','finally','suddenly','unfortunately','fortunately','luckily','anyway']);
+const EX_TIMEW=new Set(['every','last','next','this','yesterday','today','tomorrow','once','twice','one','two','three','a','in','on','at','after','before','during','for','since','until']);
+const EX_TIMEN=new Set(['morning','afternoon','evening','night','weekend','week','month','year','day','days','summer','winter','spring','autumn','monday','tuesday','wednesday','thursday','friday','saturday','sunday','january','february','march','april','may','june','july','august','september','october','november','december',"o'clock",'time','times','ago','minutes','hours','moment','christmas','holidays']);
+function exMovable(c){return c.length===1?EX_MOVE1.has(c[0]):EX_TIMEW.has(c[0])&&c.some(x=>EX_TIMEN.has(x));}
+function exWriteOk(want,got){const a=exNorm(want).split(' ').filter(Boolean),b=exNorm(got).split(' ').filter(Boolean);if(!b.length)return false;if(exSeqEq(a,b))return true;
+ if(a.length!==b.length)return false;
+ for(let k=1;k<=Math.min(5,a.length-2);k++){const tail=a.slice(-k),head=a.slice(0,k);
+  if(exMovable(tail)&&exSeqEq(tail.concat(a.slice(0,-k)),b))return true;
+  if(exMovable(head)&&exSeqEq(a.slice(k).concat(head),b))return true;}
+ return false;}
 function exHintText(it){const ws=String(it.s).trim().split(/\s+/).map(t=>t.replace(/^["“„(]+|[.,!?;:"”)]+$/g,'')).filter(Boolean);
  return ws.length+' slov: '+ws.map(t=>t[0]+'_'.repeat(Math.max(0,t.length-1))).join(' ');}
-function exDiffHtml(want,got){const a=exNorm(want).split(' '),b=exNorm(got).split(' ').filter(Boolean),n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
- const outW=[],outG=[];let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){outW.push(esc(a[i]));outG.push(esc(b[j]));i++;j++;}else if(L[i+1][j]>=L[i][j+1]){outW.push('<b class="ex-hit">'+esc(a[i])+'</b>');i++;}else{outG.push('<s>'+esc(b[j])+'</s>');j++;}}
- while(i<n)outW.push('<b class="ex-hit">'+esc(a[i++])+'</b>');while(j<m)outG.push('<s>'+esc(b[j++])+'</s>');
- return {w:outW.join(' '),g:outG.join(' ')};}
+// v82: rozdíly se ukazují na původním textu (velká písmena, zkratky, interpunkce), porovnávají se normalizovaná slova.
+function exDiffHtml(want,got){const TA=exToks(want),TB=exToks(got),a=[],ao=[],b=[],bo=[];
+ TA.forEach((t,k)=>t.n.forEach(x=>{a.push(x);ao.push(k);}));TB.forEach((t,k)=>t.n.forEach(x=>{b.push(x);bo.push(k);}));
+ exResolve(a).forEach((x,i)=>a[i]=x);exResolve(b).forEach((x,i)=>b[i]=x);
+ const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=exEqW(a[i],b[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const badA=new Set(),badB=new Set();let i=0,j=0;
+ while(i<n&&j<m){if(exEqW(a[i],b[j])){i++;j++;}else if(L[i+1][j]>=L[i][j+1])badA.add(ao[i++]);else badB.add(bo[j++]);}
+ while(i<n)badA.add(ao[i++]);while(j<m)badB.add(bo[j++]);
+ return {w:TA.map((t,k)=>badA.has(k)?'<b class="ex-hit">'+esc(t.d)+'</b>':esc(t.d)).join(' '),g:TB.map((t,k)=>badB.has(k)?'<s>'+esc(t.d)+'</s>':esc(t.d)).join(' ')};}
 function exCheckWrite(skip){if(!ex||ex.type!=='write'||ex.answered)return;const it=ex.items[ex.i],inp=$('exWrite'),got=inp?inp.value:'';if(!skip&&!got.trim())return;
- const ok=!skip&&exNorm(got)===exNorm(it.s);ex.answered=true;if(inp)inp.disabled=true;$('exHint').disabled=true;
+ const ok=!skip&&exWriteOk(it.s,got);ex.answered=true;if(inp)inp.disabled=true;$('exHint').disabled=true;
  if(ok||skip){exRecord(it.w,ok);exFeedback(ok,ok?`<div class="ex-full">${esc(it.s)}</div>`:`<div class="ex-full">${esc(it.s)}</div>`,it.s);return;}
  ex.pending={w:it.w,ok:false};const d=exDiffHtml(it.s,got);
  exFeedback(false,`<div class="ex-full">${esc(it.s)}</div><div class="ex-diff"><div><span class="note">Vzor:</span> ${d.w}</div><div><span class="note">Tvoje:</span> ${d.g||'–'}</div></div><button type="button" class="link-btn" id="exOwn">✓ Měl jsem to správně</button>`,it.s,'✗ Jinak než vzor');
@@ -3078,8 +3115,8 @@ function v77Sheet(id,html){const old=$(id);if(old)old.remove();const d=document.
  document.body.appendChild(d);const esc=e=>{if(e.key==='Escape')close();};function close(){d.remove();document.removeEventListener('keydown',esc);}
  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))close();});document.addEventListener('keydown',esc);return {el:d,close};}
 const V77BTN='display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:650;font-size:.95rem';
-$('openListen').onclick=()=>{const s=v77Sheet('listenChoice','<h2 style="margin:0 0 12px;font-size:1.1rem;text-align:center">Poslech</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" id="lcHands" style="'+V77BTN+'">🎧 Bez rukou<span class="chip-sub">slova, spojení</span></button><button type="button" id="lcSent" style="'+V77BTN+'">👂 Poslech vět<span class="chip-sub">porozumění</span></button></div><button type="button" class="link-btn" data-close style="margin:12px auto 0;display:block">Zrušit</button>');
- $('lcHands').onclick=()=>{s.close();openListen();};$('lcSent').onclick=()=>{s.close();openEx('listen');};try{$('lcHands').focus({preventScroll:true});}catch(e){}};
+$('openListen').onclick=()=>{const s=v77Sheet('listenChoice','<h2 style="margin:0 0 12px;font-size:1.1rem;text-align:center">Poslech</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" id="lcHands" style="'+V77BTN+'">🎧 Bez rukou<span class="chip-sub">slova, spojení</span></button><button type="button" id="lcSent" style="'+V77BTN+'">👂 Poslech vět<span class="chip-sub">porozumění</span></button><button type="button" id="lcRepeat" style="'+V77BTN+';grid-column:1/-1">🎙 Opakuj po mně<span class="chip-sub">nahraj se a porovnej výslovnost</span></button></div><button type="button" class="link-btn" data-close style="margin:12px auto 0;display:block">Zrušit</button>');
+ $('lcHands').onclick=()=>{s.close();openListen();};$('lcSent').onclick=()=>{s.close();openEx('listen');};$('lcRepeat').onclick=()=>{s.close();openRepeatExercise();};try{$('lcHands').focus({preventScroll:true});}catch(e){}};
 document.querySelector('[data-ex="order"]').onclick=()=>{const s=v77Sheet('orderChoice','<h2 style="margin:0 0 12px;font-size:1.1rem;text-align:center">Slož větu</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" id="ocTiles" style="'+V77BTN+'">🧩 Složit ze slov<span class="chip-sub">z dlaždic</span></button><button type="button" id="ocWrite" style="'+V77BTN+'">⌨️ Přeložit a vepsat<span class="chip-sub">pro pokročilé</span></button></div><button type="button" class="link-btn" data-close style="margin:12px auto 0;display:block">Zrušit</button>');
  $('ocTiles').onclick=()=>{s.close();openEx('order');};$('ocWrite').onclick=()=>{s.close();openEx('write');};try{$('ocTiles').focus({preventScroll:true});}catch(e){}};
 function speakAIWords(){const out=[],seen={};const add=w=>{if(w&&!seen[w.word]&&out.length<10){seen[w.word]=1;out.push(w);}};const all=allWords();
@@ -3111,6 +3148,51 @@ function openSpeakAI(){const r=speakAIWords();
  if(canShare)$('saiShare').onclick=()=>navigator.share({text:t}).catch(e=>{if(e&&e.name==='AbortError')return;speakAICopy(t).then(()=>msg('Sdílení nejde – text je zkopírovaný, vlož ho ručně.')).catch(()=>msg('Sdílení nejde – zkopíruj text ručně.'));});
 }
 $('openSpeakAI').onclick=openSpeakAI;
+// --- v84: Opakuj po mně (diktafon). Nahrávka zůstává jen v zařízení a po přechodu na další větu nebo zavření se zahodí.
+// Mikrofon se po každém nahrání úplně vypne (iPhone jinak může přehrávat potichu). Hodnocení neovlivní plán opakování.
+var rp=null;const rpAudio=new Audio();try{rpAudio.setAttribute('playsinline','');}catch(e){}
+function rpMime(){if(typeof MediaRecorder==='undefined'||!MediaRecorder.isTypeSupported)return '';for(const m of ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/aac'])if(MediaRecorder.isTypeSupported(m))return m;return '';}
+function rpStopStream(){if(rp&&rp.stream){try{rp.stream.getTracks().forEach(t=>t.stop());}catch(e){}rp.stream=null;}}
+function rpDrop(){try{rpAudio.pause();}catch(e){}if(rp&&rp.url){try{URL.revokeObjectURL(rp.url);}catch(e){}rp.url='';}}
+function rpCleanup(){if(!rp)return;try{if(rp.rec&&rp.rec.state!=='inactive'){rp.rec.onstop=null;rp.rec.stop();}}catch(e){}rpStopStream();rpDrop();rp=null;}
+function rpStatus(t){const el=$('rpStatus');if(el)el.textContent=t;}
+function rpSay(rate){if(!rp)return;const it=rp.list[rp.i];try{rpAudio.pause();}catch(e){}speakText(it.sentence,rate?{rate}:{});}
+function rpPaintRec(){const b=$('rpRec');if(!b||!rp)return;b.textContent=rp.recording?'⏹ Zastavit':(rp.url?'⏺ Nahrát znovu':'⏺ Nahrát');b.className=rp.recording?'rp-recording':'primary';const m=$('rpMine');if(m)m.disabled=!rp.url||rp.recording;}
+async function rpStart(){if(!rp||rp.recording)return;try{stopCloud();}catch(e){}try{window.speechSynthesis.cancel();}catch(e){}rpDrop();
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof MediaRecorder==='undefined'){rpStatus('❌ Tady nahrávání nejde (prohlížeč ho nepodporuje).');return;}
+ const me=rp;let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}
+ catch(e){rpStatus(e&&e.name==='NotAllowedError'?'❌ Mikrofon není povolený. Povol ho v Nastavení iPhonu → Safari → Mikrofon.':'❌ Mikrofon se nepodařilo zapnout.');return;}
+ if(rp!==me){try{stream.getTracks().forEach(t=>t.stop());}catch(e){}return;}
+ rp.stream=stream;const mime=rpMime();let rec;try{rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);}catch(e){rpStopStream();rpStatus('❌ Nahrávání se nepodařilo spustit.');return;}
+ rp.rec=rec;rp.chunks=[];rec.ondataavailable=ev=>{if(ev.data&&ev.data.size&&rp===me)me.chunks.push(ev.data);};
+ rec.onstop=()=>{if(rp!==me)return;rpStopStream();rp.recording=false;const blob=new Blob(me.chunks,{type:rec.mimeType||mime||'audio/mp4'});
+  if(blob.size<1000){rpPaintRec();rpStatus('⚠️ Nahrávka je prázdná – zkus to znovu.');return;}
+  rp.url=URL.createObjectURL(blob);rpPaintRec();rpStatus('✅ Nahráno. Poslechni si ▶️ Já a pak 🔊 Vzor.');};
+ rec.start();rp.recording=true;rpPaintRec();rpStatus('🔴 Nahrávám… řekni větu a klepni na ⏹ Zastavit.');}
+function rpStop(){if(!rp||!rp.recording)return;try{rp.rec.stop();}catch(e){rpStopStream();rp.recording=false;rpPaintRec();}}
+function rpMine(){if(!rp||!rp.url)return;try{stopCloud();}catch(e){}try{window.speechSynthesis.cancel();}catch(e){}rpAudio.src=rp.url;try{rpAudio.currentTime=0;}catch(e){}const p=rpAudio.play();if(p&&p.catch)p.catch(()=>rpStatus('❌ Nahrávku se nepodařilo přehrát.'));}
+function rpPaint(){if(!rp)return;const it=rp.list[rp.i],box=$('rpBox');if(!box)return;rpDrop();rp.recording=false;
+ if(rp.done){box.innerHTML=`<p style="font-size:1.05rem;font-weight:650;margin:6px 0">Hotovo! 🎉</p><p class="note" style="margin:0 0 12px">Dobře ti znělo ${rp.good} z ${rp.list.length} vět.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" id="rpAgain">🔁 Znovu</button><button type="button" class="primary" data-close>Zavřít</button></div>`;
+  $('rpAgain').onclick=()=>{rp.i=0;rp.good=0;rp.done=false;rpPaint();};return;}
+ const cs=it.sentence_cs?(typeof csText==='function'?csText(it):it.sentence_cs):'';
+ box.innerHTML=(rp.ex?`<p class="note" style="margin:0 0 4px">Věta ${rp.i+1} z ${rp.list.length}</p>`:'')
+  +`<div style="font-size:1.15rem;font-weight:650;margin:0 0 2px">${esc(it.sentence)}</div>`+(cs?`<div class="note" style="margin:0 0 10px">${esc(cs)}</div>`:'<div style="margin:0 0 10px"></div>')
+  +`<div class="rp-grid"><button type="button" id="rpModel">🔊 Vzor</button><button type="button" id="rpSlow">🐢 Pomalu</button><button type="button" class="primary" id="rpRec">⏺ Nahrát</button><button type="button" id="rpMine" disabled>▶️ Já</button></div>`
+  +`<p id="rpStatus" class="note" style="min-height:2.6em;margin:8px 0" aria-live="polite">Poslechni si vzor, pak klepni na ⏺ Nahrát a řekni větu nahlas.</p>`
+  +(rp.ex?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" id="rpRetry">🔁 Ještě zkusím</button><button type="button" class="primary" id="rpGood">👍 Zní to dobře</button></div><button type="button" class="link-btn" data-close style="margin:10px auto 0;display:block">Ukončit</button>`
+        :`<button type="button" class="link-btn" data-close style="margin:6px auto 0;display:block">Zavřít</button>`);
+ $('rpModel').onclick=()=>rpSay();$('rpSlow').onclick=()=>rpSay(0.6);$('rpRec').onclick=()=>{if(rp.recording)rpStop();else rpStart();};$('rpMine').onclick=rpMine;
+ if(rp.ex){$('rpRetry').onclick=()=>{if(rp.recording)rpStop();rpDrop();rpPaintRec();rpStatus('Zkus to znovu: 🔊 Vzor, pak ⏺ Nahrát.');};
+  $('rpGood').onclick=()=>{if(rp.recording)rpStop();rp.good++;if(rp.i<rp.list.length-1){rp.i++;rpPaint();rpSay();}else{rp.done=true;rpStopStream();rpPaint();}};}}
+function openRepeat(list,ex){rpCleanup();
+ const s=v77Sheet('repeatSheet','<h2 style="margin:0 0 8px;font-size:1.1rem">🎙 Opakuj po mně</h2><div id="rpBox"></div>');
+ rp={list,i:0,good:0,done:false,ex:!!ex,url:'',recording:false,sheet:s.el};
+ const mo=new MutationObserver(()=>{if(!document.body.contains(s.el)){mo.disconnect();if(rp&&rp.sheet===s.el)rpCleanup();}});mo.observe(document.body,{childList:true});
+ rpPaint();rpSay();}
+function openRepeatExercise(){const list=speakAIWords().list.filter(w=>w.sentence);
+ if(!list.length){v77Sheet('repeatSheet','<h2 style="margin:0 0 8px;font-size:1.1rem">🎙 Opakuj po mně</h2><p class="note" style="margin:0 0 12px">Zatím tu nejsou žádné věty k procvičení. Projdi nejdřív Nová slova nebo Opakování.</p><button type="button" data-close>Zavřít</button>');return;}
+ openRepeat(list,true);}
+$('backRepeat').onclick=e=>{e.stopPropagation();const w=set()[index];if(w&&w.sentence)openRepeat([w],false);};
 $('closeEx').onclick=closeEx;$('exStart').onclick=exStart;$('exNext').onclick=exNext;$('exCheck').onclick=()=>{if(ex&&ex.type==='write')exCheckWrite(false);else exCheckOrder(false);};
 $('exSkip').onclick=()=>{if(!ex||ex.answered)return;if(ex.type==='write')exCheckWrite(true);else if(ex.type==='order')exCheckOrder(true);else exAnswerChoice(-1);};
 document.addEventListener('keydown',e=>{if($('exOverlay').hidden||!ex||!ex.items||e.metaKey||e.ctrlKey||e.altKey)return;
@@ -3269,25 +3351,26 @@ $('autoListen').onchange=()=>{audioSettings.autoListen=$('autoListen').checked;s
 var prefetchBusy=false,prefetchDone=new Set();
 function cardTexts(w){const t=[w.word,w.sentence];if(w.ex2&&w.ex2.sentence)t.push(w.ex2.sentence);(w.extra_examples||[]).forEach(x=>{if(x&&x.sentence)t.push(x.sentence);});return t.filter(x=>x&&String(x).length<=400);}
 async function prefetchCardAudio(){
- if(prefetchBusy||!cloudOn()||!cloud||!cloudUser||!cloudReady||ttsApproved===false||navigator.onLine===false)return;
- let list=todayWords();if(audioSettings.autoListen)list=list.concat(dueWords());
- const texts=[...new Set(list.flatMap(cardTexts))].filter(t=>!prefetchDone.has(t)).slice(0,400);if(!texts.length)return;
+ if(prefetchBusy||!cloudOn()||!cloud||!cloudUser||!cloudReady||ttsApproved===false||navigator.onLine===false||Date.now()<ttsPauseUntil)return;
+ // v83: dnešní nová slova se vším, slova na řadě jen slovo a ukázková věta (to, co hraje automatický poslech); najednou max. 150 nahrávek (společný denní strop).
+ const due=audioSettings.autoListen?dueWords().slice(0,30).flatMap(w=>[w.word,w.sentence]).filter(x=>x&&String(x).length<=400):[];
+ const texts=[...new Set(todayWords().flatMap(cardTexts).concat(due))].filter(t=>!prefetchDone.has(t)).slice(0,150);if(!texts.length)return;
  prefetchBusy=true;let fails=0;
- try{for(const t of texts){if(ttsApproved===false||navigator.onLine===false||!cloudUser)break;
+ try{for(const t of texts){if(ttsApproved===false||navigator.onLine===false||!cloudUser||Date.now()<ttsPauseUntil)break;
    try{await cloudGet(t,CLOUD_VOICE.m);prefetchDone.add(t);fails=0;}catch(e){if(++fails>=3)break;}
    await new Promise(r=>setTimeout(r,150));}}
  finally{prefetchBusy=false;}}
 // v78: schválení hlasů Google správcem (tabulka tts_allowed). null = nevíme, true/false = stav účtu.
 // Uživatel vidí jen svůj řádek; správce vidí všechny a na obrazovce Dnes počet čekajících.
-var ttsApproved=null,ttsPendingList=[];
-async function checkTtsApproval(){if(!cloud||!cloudUser||!cloudReady){ttsApproved=null;ttsPendingList=[];updateTtsNotes();return;}
+var ttsApproved=null,ttsPendingList=[],ttsPauseUntil=0,ttsRecheckAt=0;
+async function checkTtsApproval(noPrefetch){if(!cloud||!cloudUser||!cloudReady){ttsApproved=null;ttsPendingList=[];updateTtsNotes();return;}
  const uid=cloudUser.id;
  try{const {data,error}=await cloud.from('tts_allowed').select('user_id,email,approved');if(error)throw error;
   if(!cloudUser||cloudUser.id!==uid)return;
   const me=(data||[]).find(r=>r.user_id===uid);ttsApproved=me?!!me.approved:null;
   ttsPendingList=isAdmin()?(data||[]).filter(r=>!r.approved).map(r=>r.email||'?'):[];}
  catch(e){ttsPendingList=[];}
- updateTtsNotes();setTimeout(prefetchCardAudio,1500);}
+ if(ttsApproved===true&&!noPrefetch)ttsPauseUntil=0;updateTtsNotes();if(!noPrefetch)setTimeout(prefetchCardAudio,1500);}
 function updateTtsNotes(){const n=$('ttsPendingNote');if(n)n.classList.toggle('hidden',ttsApproved!==false);
  const a=$('adminTtsPending');if(!a)return;
  if(!isAdmin()||!ttsPendingList.length){a.classList.add('hidden');return;}
@@ -3486,8 +3569,15 @@ document.addEventListener('keydown',e=>{
 </script><script>
 /* v42: okno „Co je nového“ – po aktualizaci s výraznými změnami se jednou zobrazí popis. */
 (function(){
- var VER=81,KEY='karticky-seen-ver';
- var NEWS=[{v:81,major:false,items:[
+ var VER=84,KEY='karticky-seen-ver';
+ var NEWS=[{v:84,major:true,items:[
+  'Nové: 🎙 Opakuj po mně – poslechni si větu, nahraj se a porovnej svoji výslovnost se vzorem. Na kartičce je tlačítko 🎙 u ukázkové věty (po otočení), celé cvičení najdeš v dlaždici Poslech. Nahrávka zůstane jen v telefonu.',
+  'Hlasy Google: při vyčerpaném denním stropu se aplikace na 10 minut přepne na hlas zařízení; předem se stahuje nejvýš 30 slov k opakování.'
+ ]},{v:83,major:false,items:[
+ 'Projít znovu: Umím u slova, které jsi předtím nevěděl, se uloží hned. Hlasy Google: při dočasné chybě (např. denní strop) se aplikace na 10 minut přepne na hlas zařízení a nehlásí omylem „čeká na schválení“; předem se stahuje méně nahrávek.'
+ ]},{v:82,major:false,items:[
+ 'Přeložit a vepsat: uzná i „he has got“ místo „he\'s got“, číslo místo slova (20 = twenty) a výraz přesunutý na začátek nebo konec věty (Please close the door. = Close the door, please.). Vzor se ukazuje tak, jak je napsaný, se zvýrazněnými rozdíly. Odpověď se zapíše i při zavření cvičení před Další.'
+ ]},{v:81,major:false,items:[
   'Oprava: tlačítko ↻ Obnovit na obrazovce Dnes teď aplikaci opravdu znovu načte.'
  ]},{v:80,major:true,items:[
   'Mluv s AI je zpět: dlaždice na obrazovce Dnes připraví slova, která se učíš, s větami a pokyny pro AI – zkopíruješ je do ChatGPT nebo Claude a procvičuješ mluvení. Poslech a Poslech vět jsou opět v jedné dlaždici Poslech s výběrem. (V předchozích verzích se omylem ztratily.)',

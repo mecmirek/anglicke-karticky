@@ -1,4 +1,82 @@
-Anglické kartičky – verze v81
+Anglické kartičky – verze v84
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
+Jen u balíčku z e-mailu: sw.js.txt před nahráním přejmenuj na sw.js (Gmail blokuje přílohy .js).
+Ostatní soubory (*.sql, tts_funkce.ts, test_aplikace.js) na GitHub nepatří – jsou záloha a nástroj pro vývoj.
+Soubor test-mikrofon.html na GitHubu už není potřeba (byl jen na zkoušku), smazat ho jde kdykoli.
+
+NOVÉ VE v84 (s oknem „Co je nového“)
+- 🎙 Opakuj po mně (diktafon): poslech vzorové věty (🔊 Vzor, 🐢 Pomalu), ⏺ Nahrát / ⏹ Zastavit, ▶️ Já.
+  • Na kartičce: tlačítko 🎙 vedle 🔊 u ukázkové věty na zadní straně – jedna věta, Zavřít.
+  • Cvičení: dlaždice Poslech → 🎙 Opakuj po mně. Věty dnešních nových slov a slov k opakování (max. 10, jinak
+    naposledy procvičovaná – stejně jako Mluv s AI). Hodnocení „👍 Zní to dobře“ / „🔁 Ještě zkusím“ jen pro
+    uživatele, plán opakování ani Moje chyby neovlivní. Na konci souhrn a 🔁 Znovu.
+  • Nahrávka zůstává jen v zařízení (MediaRecorder), po další větě / zavření se zahodí; mikrofon se po každém
+    nahrání vypne. Ověřeno 3. 12. na iPhonu v Safari i z ikony na ploše (test-mikrofon.html): opakované nahrávání
+    funguje, povolení mikrofonu jen jednou.
+- Hlasy Google: odpověď 429 (vyčerpaný denní strop) = 10 min pauza jako u 403, bez ověřování schválení.
+  Předem se stahuje nejvýš 30 slov k opakování (slovo + ukázková věta), dnešní nová slova celá.
+- Oprava údaje z v83: denní strop je 30 000 znaků pro všechny dohromady a 10 000 na jeden účet (funkce tts:
+  DAILY_LIMIT, USER_LIMIT); při stropu vrací 429, u neschváleného účtu 403.
+- Nové soubory v balíčku: supabase_tts.sql (tabulky tts_allowed + tts_usage, zápis nových účtů, oprávnění,
+  funkce tts_use – lze spustit znovu), tts_funkce.ts (kód Edge Function tts), test_aplikace.js (kontrola před
+  vydáním: node test_aplikace.js – načte aplikaci na 375 a 440 px a proklepe hlavní tlačítka).
+- sw.js: CACHE_VERSION karticky-v97, verze v.84.
+
+SUPABASE – PŘEHLED (co má být v projektu nastavené; pro případ obnovy)
+- supabase_verb_practice_answers.sql – tabulky user_state a verb_practice_answers (od v13/v14).
+- supabase_word_requests.sql – návrhy slov (od v76).
+- supabase_tts.sql – schvalování hlasů a denní strop (od v78; aktuální stav v84).
+- tts_funkce.ts – kód Edge Function tts (Edge Functions → tts → Code; Secret GOOGLE_TTS_KEY; Verify JWT zapnuté).
+- supabase_zachrana_hesla.sql – ruční nastavení hesla, když nechodí e-mail.
+- Data: bezplatný tarif Supabase nemá automatické zálohy – jednou za čas stáhnout tabulky (hlavně user_state)
+  v Table Editoru jako CSV.
+
+==============================================================
+Předchozí verze: v83
+
+Anglické kartičky – verze v83
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt. V Supabase se nic nemění.
+Soubory *.sql v balíčku na GitHub nepatří – jsou pro Supabase (viz níže).
+
+NOVÉ VE v83 (bez okna „Co je nového“)
+- Projít znovu → „Jen ta, co jsem nevěděl“: Umím u slova, které bylo před chvílí Neumím, se uloží hned (dřív zůstalo
+  Neumím, protože ještě nebylo na řadě, ale ze seznamu „co jsem nevěděl“ zmizelo). Seznam si pamatuje skutečný stav slova.
+  Mimo Projít znovu platí dál: Umím u slova, které ještě není na řadě, plán nemění.
+- Hlasy Google: odpověď 403 z funkce tts (neschválený účet NEBO denní strop) už uživatele automaticky neoznačí
+  jako „čeká na schválení“. Aplikace na 10 minut přestane Google volat (mluví hlas zařízení) a stav schválení
+  ověří v tabulce tts_allowed – poznámku „čeká na schválení“ ukáže jen tehdy, když tam opravdu je approved = false.
+- Stahování nahrávek předem: najednou max. 150 nahrávek; u slov na řadě jen slovo a ukázková věta
+  (to, co hraje automatický poslech). Šetří společný denní strop 100 000 znaků.
+- sw.js: CACHE_VERSION karticky-v96, verze v.83.
+
+SUPABASE – PŘEHLED (co má být v projektu nastavené; pro případ obnovy)
+- supabase_verb_practice_answers.sql – tabulky user_state a verb_practice_answers (od v13/v14).
+- supabase_word_requests.sql – návrhy slov (od v76).
+- supabase_zachrana_hesla.sql – ruční nastavení hesla, když nechodí e-mail.
+- Tabulky tts_allowed a tts_usage, automatický zápis nového účtu do tts_allowed a kód funkce tts (v78) v balíčku
+  NEJSOU – byly nastavené přímo v Supabase. Doporučení: SQL, které se pro ně spouštělo, ulož v SQL Editoru
+  (Save query, např. „tts_schvalovani“) a kód funkce tts si zkopíruj do souboru tts_funkce.txt,
+  ať je podle čeho projekt obnovit.
+
+==============================================================
+Předchozí verze: v82
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt. V Supabase se nic nemění.
+
+NOVÉ VE v82 (bez okna „Co je nového“) – Slož větu · Přeložit a vepsat
+- Uzná se i plný tvar místo zkráceného u 's a 'd (he's got = he has got, I'd seen = I had seen), číslo místo
+  slova (20 = twenty, 1st = first) a výraz přesunutý na začátek nebo konec věty (Please close the door. =
+  Close the door, please.; I went home yesterday. = Yesterday I went home.; … every morning / in the evening …).
+- Při neshodě se „Vzor“ i „Tvoje“ ukazují tak, jak jsou napsané (velká písmena, zkratky, interpunkce);
+  zvýrazněná jsou jen slova, která se liší.
+- Odpověď čekající na Další (i uznaná „✓ Měl jsem to správně“) se zapíše do opakování a Mých chyb i při zavření
+  cvičení nebo spuštění nového kola.
+- sw.js: CACHE_VERSION karticky-v95, verze v.82.
+
+==============================================================
+Předchozí verze: v81
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt. V Supabase se nic nemění.
 
@@ -72,9 +150,10 @@ CO NAHRÁT NA GITHUB: index.html a sw.js (oba spolu, do stejné složky jako dos
 JEDNOU NASTAVIT V SUPABASE (pro v76/v77)
 1) SQL Editor → New query → vlož celý soubor supabase_word_requests.sql → Run.
    Bez toho nefungují návrhy slov (tabulka word_requests v balíčku v76 chyběla). Skript je bezpečné spustit znovu.
-2) Edge Functions → tts → Settings (Details) → zapnout „Verify JWT“ (Enforce JWT verification) → Save.
-   Aplikace od v77 posílá hlasům Google přihlašovací token; po zapnutí už funkci nepůjde volat bez přihlášení
-   (dřív ji mohl kdokoli s veřejným klíčem z index.html použít a čerpat placený Google TTS).
+2) Edge Functions → tts → Settings (Details) → „Verify JWT“ (Enforce JWT verification) nechat zapnuté.
+   Aplikace od v77 posílá hlasům Google přihlašovací token. Samotné „Verify JWT“ ale nepřihlášené nezastaví
+   (projde i veřejný klíč z index.html) – přihlášení musí ověřit kód funkce tts. To dělá funkce z v78
+   (kontrola přihlášení, schválení v tts_allowed a denního stropu).
 3) Volitelně v Google Cloud Console nastavit kvótu / rozpočtové upozornění pro Text-to-Speech.
 
 NOVÉ VE v77 (opravy po kontrole v76)
