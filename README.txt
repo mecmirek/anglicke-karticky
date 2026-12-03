@@ -1,3 +1,23 @@
+Anglické kartičky – verze v86
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
+Jen u balíčku z e-mailu: sw.js.txt před nahráním přejmenuj na sw.js (Gmail blokuje přílohy .js).
+Ostatní soubory (*.sql, tts_funkce.ts, test_aplikace.js) na GitHub nepatří – jsou záloha a nástroj pro vývoj.
+
+NOVÉ VE v86 (s oknem „Co je nového“)
+- Psaní odpovědi česky → anglicky (v85) kompaktně, aby s otevřenou klávesnicí iPhonu bylo vidět vše: bez nápovědy,
+  popisku a slovního druhu, menší české slovo, pole + tlačítko „Kontrola“ na jednom řádku, pod nimi vyhodnocení
+  a menší „Otočit kartičku“ (třída body.cs-typing, jen když je psaní zapnuté a směr česky → anglicky).
+- Týdenní cíl místo řady dní: Dnes ukazuje „Den N · tento týden X/5 dní“, po splnění „týdenní cíl splněn ✓ (X/7)“.
+  Týden od pondělí, počítají se dny v daily.active (jako dřív). Cíl je pevně 5 dní (WEEK_GOAL).
+- Pokrok: nahoře nová sekce „Tento týden“ – dny učení, procvičená slova (srs.t tento týden), úspěšnost kvízů tohoto
+  týdne a nejtěžší slova (Moje chyby: slova w: a slovesa v:, podle počtu chyb, max. 5). Statistika „dní v řadě“
+  nahrazena „nejdelší řada dní“. Formát uložených dat se nemění.
+- sw.js: CACHE_VERSION karticky-v99, verze v.86.
+
+==============================================================
+Předchozí verze: v85
+
 Anglické kartičky – verze v85
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.

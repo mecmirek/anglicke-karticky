@@ -501,10 +501,18 @@ html{overscroll-behavior-y:none}html.no-scroll,html.no-scroll body{overflow:hidd
 .reload-btn{font-size:.85rem;padding:3px 10px;border:1px solid var(--line);border-radius:20px;background:none;color:#0f6e56;font-weight:700;white-space:nowrap;min-height:0;line-height:1.3;margin-left:auto;flex:0 0 auto}
 html.dark .reload-btn{color:#5dcaa5}
 @media(max-width:400px){.reload-btn .rl-t{display:none}}
+.cs-typing .side.front{justify-content:flex-start;padding-top:12px;padding-bottom:12px}
+.cs-typing .front .pos,.cs-typing #frontHint,.cs-typing #reverseQuiz label{display:none!important}
+.cs-typing .front .word{font-size:clamp(1.8rem,7vw,2.6rem);margin:26px 0 8px}
+.cs-typing #reverseQuiz:not(.hidden){display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 4px!important}
+.cs-typing #answerInput{padding:10px 12px!important;font-size:16px}
+.cs-typing #checkAnswer{margin-top:0!important;width:auto!important;padding:0 16px;min-height:44px}
+.cs-typing #answerFeedback{grid-column:1/-1;margin:0;min-height:1.3em;font-size:.92rem;line-height:1.3}
+.cs-typing #turn{padding:8px 18px;min-height:40px;font-size:.95rem;margin-top:2px}
 .back-ex2{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.back-ex2 .sentence-en{font-size:.95em}
 .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rp-grid button,#rpBox button{min-height:48px;font-weight:650}#rpBox .rp-recording{background:#b4232a;border-color:#b4232a;color:#fff}
 .again-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}.again-row button{font-size:.92rem}
-</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.85</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
+</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.86</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
 <div class="lesson-launch"><button type="button" class="primary" id="openIrregularLesson">📘 Otevřít lekci nepravidelných sloves</button></div>
 <div id="irregularLessonOverlay" class="lesson-overlay" hidden role="dialog" aria-modal="false" aria-label="Lekce nepravidelných sloves">
   <div class="lesson-overlay-bar irregular-outer-bar"><strong>Angličtina A2 – nepravidelná slovesa</strong><button type="button" id="closeIrregularLesson">← Zpět</button></div>
@@ -2655,10 +2663,20 @@ function renderProgress(){
  // v77: skrytá vlastní slova (v75) se do Pokroku nepočítají.
  const realSrs=Object.entries(srs).filter(([w])=>wordByLower.has(w.toLowerCase())).map(([,s])=>s);const boxCounts=[0,0,0,0,0,0,0,0];for(const s of realSrs)boxCounts[Math.min(7,s.box)]++;const maxBox=Math.max(1,...boxCounts);
  const boxNames=['Neumím (10 min)','1 den','3 dny','7 dní','14 dní','30 dní','60 dní','120 dní'];
- $('progressBody').innerHTML=
+ // v86: týdenní shrnutí
+ const wkKeys=weekKeys(),wkDays=weekActiveDays(),wkFrom=weekStart().getTime();
+ const wkPract=realSrs.filter(x=>x&&x.t&&x.t>=wkFrom).length;
+ let wq=0,wt=0;for(const k of wkKeys){const h=daily.history[k];if(h){wq+=h.correct||0;wt+=h.total||0;}}
+ const hard=activeMistakes().filter(x=>/^[wv]:/.test(x.key)).sort((a,b)=>(b.n||0)-(a.n||0)||(b.t||0)-(a.t||0)).slice(0,5).map(x=>{const k=x.key.slice(2);if(x.key[0]==='v')return `<li><b>${esc(k)}</b> <span class="note">– nepravidelné sloveso</span>${x.n>1?` <span class="note">(${x.n}×)</span>`:''}</li>`;const w=wordByLower.get(k.toLowerCase());const o=w&&words.find(y=>y.word===w);return `<li><b>${esc(k)}</b>${o?` – ${esc(exShort(o))}`:''}${x.n>1?` <span class="note">(${x.n}×)</span>`:''}</li>`;});
+ const weekHtml=`<section><h3>Tento týden</h3><div class="p-stats">
+   <div class="p-stat"><b>${wkDays}/7</b><span>${wkDays>=WEEK_GOAL?'dní učení · cíl splněn ✓':'dní učení · cíl '+WEEK_GOAL}</span></div>
+   <div class="p-stat"><b>${wkPract}</b><span>procvičených slov</span></div>
+   <div class="p-stat"><b>${wt?Math.round(wq/wt*100)+' %':'–'}</b><span>úspěšnost v kvízech${wt?' ('+wt+' otázek)':''}</span></div></div>
+   ${hard.length?`<p style="margin:12px 0 4px"><strong>Nejtěžší slova</strong> <span class="note">– najdeš je v Mých chybách, hodí se i do Mluv s AI</span></p><ul class="dt-list">${hard.join('')}</ul>`:'<p class="note" style="margin:10px 0 0">Zatím tu nejsou žádná slova, která by ti dělala potíže. 👍</p>'}</section>`;
+ $('progressBody').innerHTML=weekHtml+
  `<section><h3>${prefs.vocative?esc(prefs.vocative)+', tvoje':'Tvoje'} slovní zásoba</h3><div class="p-stats">
    <div class="p-stat"><b>${known}</b><span>naučených slov</span></div><div class="p-stat"><b>${graded}</b><span>probraných slov</span></div>
-   <div class="p-stat"><b>${activeDates().length}</b><span>dní učení</span></div><div class="p-stat"><b>${st.cur}</b><span>dní v řadě (rekord ${st.best})</span></div></div>
+   <div class="p-stat"><b>${activeDates().length}</b><span>dní učení</span></div><div class="p-stat"><b>${st.best}</b><span>nejdelší řada dní</span></div></div>
    <div class="p-path" aria-label="Cesta k 2 000 slov"><div class="fill" style="width:${Math.min(known,total)/total*100}%"></div>${marks.map(m=>`<div class="p-tick${known>=m?' done':''}" style="left:${m/total*100}%"><span>${m}</span></div>`).join('')}</div>
    <p class="note">${next?`Další milník: <b>${next} slov</b>, zbývá ${next-known}.`:'Máš naučené 2 000 slov! 🎉'}</p></section>
  <section><h3>Odznaky · ${got} z ${badges.length}</h3><div class="badges">${badges.map(b=>`<div class="badge${b.got?' got':''}"><div class="b-icon">${b.icon}</div><b>${b.title}</b><small>${b.desc}</small>${b.got?'<small>✓ získáno</small>':`<div class="b-bar"><span style="width:${b.val/b.target*100}%"></span></div><small>${b.val} / ${b.target}</small>`}</div>`).join('')}</div></section>
@@ -3315,7 +3333,7 @@ async function proposeWord(raw){const v=proposeNorm(raw);if(!proposeValid(v)||!c
 // v85: Psaní odpovědi česky → anglicky (volitelné, jen pro toto zařízení) a druhá ukázková věta na kartičce pro B1/B2.
 function v85Card(){const w=set()[index],done=!!$('turn').dataset.today;
  const typeOn=!!audioSettings.typeCs&&$('direction').value==='cs-en'&&!!w&&!done;
- $('reverseQuiz').classList.toggle('hidden',!typeOn);if(typeOn)focusAnswer();
+ $('reverseQuiz').classList.toggle('hidden',!typeOn);document.body.classList.toggle('cs-typing',typeOn);$('checkAnswer').textContent=typeOn?'Kontrola':'Zkontrolovat odpověď';if(typeOn)focusAnswer();
  const lvl=daily.level||'A1',ex=(lvl==='B1'||lvl==='B2')&&w&&!done&&w.ex2&&w.ex2.sentence?w.ex2:null;
  $('backEx2').classList.toggle('hidden',!ex);
  if(ex){$('backEx2En').textContent=ex.sentence;const cs=(typeof csText==='function'?csText(ex):ex.sentence_cs)||'';$('backEx2Cs').textContent=cs;$('backEx2Cs').classList.toggle('hidden',!prefs.showTranslation||!cs);}}
@@ -3486,10 +3504,16 @@ let nextGo=null;
 function updateContinue(){const s=nextStep();nextGo=s.go;$('continueBtn').firstChild.textContent='▶ '+s.label;$('continueInfo').textContent=s.info;}
 $('continueBtn').onclick=()=>{if(nextGo)nextGo();};
 // kroužek dnešního cíle, série dní a krátké popisky řádků plánu.
+// v86: týdenní cíl – počet dní s učením od pondělí tohoto týdne (cíl 5 z 7).
+const WEEK_GOAL=5;
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}
+function weekKeys(){const a=[],d=weekStart();for(let i=0;i<7;i++){a.push(todayKey(d));d.setDate(d.getDate()+1);}return a;}
+function weekActiveDays(){const set=new Set(daily.active||[]);return weekKeys().filter(k=>set.has(k)).length;}
 function streakDays(){const set=new Set(daily.active||[]);let n=0;const d=new Date();if(!set.has(todayKey(d)))d.setDate(d.getDate()-1);while(set.has(todayKey(d))){n++;d.setDate(d.getDate()-1);}return n;}
 function renderHero(){const tw=todayWords(),learned=tw.filter(w=>grades[w.word]).length,tot=tw.length||daily.count||10,C=2*Math.PI*27;
  $('ringFg').style.strokeDasharray=C;$('ringFg').style.strokeDashoffset=C*(1-Math.min(1,learned/tot));$('ringTxt').textContent=`${learned}/${tot}`;
- const s=streakDays();$('todayDay').textContent=`Den ${dayNumber()}`+(s>1?` · ${s} ${s<5?'dny':'dní'} v řadě 🔥`:'');
+ // v86: týdenní cíl místo řady dní (vynechaný den nic nenuluje).
+ const wk=weekActiveDays();$('todayDay').textContent=`Den ${dayNumber()} · `+(wk>=WEEK_GOAL?`týdenní cíl splněn ✓ (${wk}/7)`:`tento týden ${wk}/${WEEK_GOAL} dní`);
  // Řádek plánu, který odpovídá tlačítku Pokračovat, se zvýrazní („teď“) – tlačítko tak neopakuje plán, jen na něj ukáže.
  const st=nextStep(),rowFor={'Nová slova':'todayLearn','Opakování slovíček':'todayReview','Opakování sloves':'todayVerbs','Kvíz dne':'todayQuiz'}[st.label];
  ['todayLearn','todayReview','todayVerbs','todayQuiz'].forEach(id=>$(id).classList.toggle('now',id===rowFor));
@@ -3582,8 +3606,12 @@ document.addEventListener('keydown',e=>{
 </script><script>
 /* v42: okno „Co je nového“ – po aktualizaci s výraznými změnami se jednou zobrazí popis. */
 (function(){
- var VER=85,KEY='karticky-seen-ver';
- var NEWS=[{v:85,major:true,items:[
+ var VER=86,KEY='karticky-seen-ver';
+ var NEWS=[{v:86,major:true,items:[
+  'Týdenní cíl místo řady dní: na obrazovce Dnes vidíš, kolik dní ses tento týden učil (cíl 5 ze 7). Vynechaný den už nic nenuluje.',
+  'Pokrok: nové shrnutí Tento týden – dny učení, procvičená slova, úspěšnost v kvízech a nejtěžší slova.',
+  'Psaní odpovědi česky → anglicky je kompaktnější – i s otevřenou klávesnicí je vidět slovo, pole, vyhodnocení i tlačítka.'
+ ]},{v:85,major:true,items:[
   'Opakování je chytřejší: „Neumím“ u slova, které už dlouho znáš, ho nevrací úplně na začátek, ale o dva kroky zpět (např. z 30 dní na 7 dní). Dobře známá slova přijdou na řadu až po 60 a 120 dnech – méně zbytečného opakování.',
   'Nová volba v nastavení kartiček: ✍️ Psát odpověď (česky → anglicky) – anglické slovo napíšeš, správně napsané se uloží jako Umím.',
   'Úroveň B1 a B2: na kartičce je pod ukázkovou větou i druhá věta s dalším kontextem.'
