@@ -1,3 +1,23 @@
+Anglické kartičky – verze v87
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
+Jen u balíčku z e-mailu: sw.js.txt před nahráním přejmenuj na sw.js (Gmail blokuje přílohy .js).
+Ostatní soubory (*.sql, tts_funkce.ts, test_aplikace.js) na GitHub nepatří – jsou záloha a nástroj pro vývoj.
+
+NOVÉ VE v87 (s oknem „Co je nového“)
+- Kartičky pro palec: „Otočit kartičku“ je dole přes celou šířku na stejném místě jako Umím/Neumím na rubu (obsah líce
+  zůstává uprostřed); tlačítka vyšší (54 px, na nízkých displejích 44 px). Kompaktní psaní (v86) beze změny.
+- Pořadí hodnocení: vlevo ✗ Neumím, vpravo ✓ Umím (pro pravý palec). Šipky na Macu sedí: ← Neumím, → Umím.
+  (Lekce sloves a ostatní cvičení beze změny.)
+- Nastavení → Velikost písma: normální / větší / největší (112,5 % / 125 %), jen pro toto zařízení (localStorage
+  engcards-font). Lekce sloves (vložený rámeček) se nezvětšuje. Na malém telefonu s největším písmem se rub kartičky
+  může posouvat uvnitř kartičky.
+- Tmavý vzhled: světlejší šedé texty (--muted) kvůli čitelnosti.
+- sw.js: CACHE_VERSION karticky-v100, verze v.87.
+
+==============================================================
+Předchozí verze: v86
+
 Anglické kartičky – verze v86
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
