@@ -1,3 +1,29 @@
+Anglické kartičky – verze v88
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
+Jen u balíčku z e-mailu: sw.js.txt před nahráním přejmenuj na sw.js (Gmail blokuje přílohy .js).
+Ostatní soubory (*.sql, tts_funkce.ts, test_aplikace.js) na GitHub nepatří – jsou záloha a nástroj pro vývoj.
+
+NOVÉ VE v88 (s oknem „Co je nového“)
+- Gramatika na typické chyby Čechů. Dlaždice Doplň slovo nabídne výběr: ✏️ Slovo do věty (dosavadní cvičení),
+  🔤 Členy, ⏳ Předpřítomný čas, 🎭 Zrádná slova. Kolo = 10 otázek, po každé odpovědi krátké pravidlo česky,
+  🔊 přečte celou větu, klávesy 1–3 na Macu. Výsledky se NEzapisují do plánu opakování ani do Mých chyb.
+  • Členy: věty se berou z ukázkových vět aplikace (2 034 slov), jen jednoznačné případy:
+    a × an (971 vět; vysvětlení i pro a university / an hour), the v ustálených případech (146 vět: 3. stupeň,
+    řadové číslovky, the same/only/whole/rest/end, the sun/world/internet…, the weather/radio/cinema,
+    in the morning, at the moment) a ustálená spojení s a (56 vět: a lot of, a few, twice a week, What a…, half an hour).
+    V kole 4 × a/an, 4 × the, 2 × ustálené a.
+  • Předpřítomný čas: 40 nových britských vět (předpřítomný × minulý čas; since/for/yet/just/ever/never/ago/last…,
+    have been × have gone, It's the first time…) s českým překladem a pravidlem (data GRAM_PERF v index.html).
+  • Zrádná slova: 26 dvojic (aktuální/current×actual, eventuálně/possibly×eventually, sympatický/nice×sympathetic,
+    citlivý/sensitive×sensible, gymnázium/grammar school, recept/recipe×receipt×prescription, smoking/dinner jacket,
+    kemp/campsite, parkoviště/car park, značka auta/make, hazard/gambling, angína/tonsillitis, prospekt/brochure,
+    konzerva/tin, sešit/notebook, trafika/newsagent's …) – data GRAM_FF.
+- sw.js: CACHE_VERSION karticky-v101, verze v.88.
+
+==============================================================
+Předchozí verze: v87
+
 Anglické kartičky – verze v87
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.

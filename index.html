@@ -522,7 +522,7 @@ body{font-size:1rem}
 .back-ex2{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.back-ex2 .sentence-en{font-size:.95em}
 .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rp-grid button,#rpBox button{min-height:48px;font-weight:650}#rpBox .rp-recording{background:#b4232a;border-color:#b4232a;color:#fff}
 .again-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}.again-row button{font-size:.92rem}
-</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.87</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
+</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.88</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
 <div class="lesson-launch"><button type="button" class="primary" id="openIrregularLesson">📘 Otevřít lekci nepravidelných sloves</button></div>
 <div id="irregularLessonOverlay" class="lesson-overlay" hidden role="dialog" aria-modal="false" aria-label="Lekce nepravidelných sloves">
   <div class="lesson-overlay-bar irregular-outer-bar"><strong>Angličtina A2 – nepravidelná slovesa</strong><button type="button" id="closeIrregularLesson">← Zpět</button></div>
@@ -1884,7 +1884,7 @@ function speechLang(){try{const a=(JSON.parse(localStorage.getItem("engcards1000
     <button type="button" class="chip" id="openDictation"><span class="ci"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>Diktát<span class="chip-sub">pravopis</span></button>
   </div>
   <div class="chips" id="todayEx">
-    <button type="button" class="chip" data-ex="gap"><span class="ci"><svg viewBox="0 0 24 24"><path d="M3 8h4M17 8h4M3 16h18"/><rect x="8.5" y="5.5" width="7" height="5" rx="1"/></svg></span>Doplň slovo<span class="chip-sub">do věty</span></button>
+    <button type="button" class="chip" data-ex="gap"><span class="ci"><svg viewBox="0 0 24 24"><path d="M3 8h4M17 8h4M3 16h18"/><rect x="8.5" y="5.5" width="7" height="5" rx="1"/></svg></span>Doplň slovo<span class="chip-sub">slova, gramatika</span></button>
     <button type="button" class="chip" data-ex="order"><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="5" rx="1"/><rect x="13" y="5" width="8" height="5" rx="1"/><path d="M3 16h18"/><path d="M15 13l3 3-3 3"/></svg></span>Slož větu<span class="chip-sub">složit, vepsat</span></button>
     <button type="button" class="chip" data-ex="pairs"><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/><path d="M10 6.5h2a2 2 0 0 1 2 2v7"/></svg></span>Spoj dvojice<span class="chip-sub">hra</span></button>
     <button type="button" class="chip" id="openSpeakAI"><span class="ci"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span>Mluv s AI<span class="chip-sub">hlasový chat</span></button>
@@ -3034,6 +3034,7 @@ function exNav(check,skip,next){$('exCheck').hidden=!check;$('exSkip').hidden=!s
 function exShow(){const type=ex.type,it=ex.items[ex.i],n=ex.items.length;ex.answered=false;$('exNavRow').hidden=false;$('exPlay').hidden=$('exSlow').hidden=type!=='listen';
  $('exCounter').textContent=type==='pairs'?`Kolo ${ex.i+1} z ${n}`:`Otázka ${ex.i+1} z ${n}`;$('exScore').textContent=`Správně: ${ex.correct}`;$('exProgress').style.width=(ex.i/n*100)+'%';
  const fb=$('exFb');fb.className='quiz-feedback hidden';fb.innerHTML='';
+ if(ex.gram){gramShow(it);try{document.activeElement&&document.activeElement.blur();}catch(e){}return;}
  if(type==='gap'){const g=it.g,shown=g.toks.map((t,k)=>k===g.i?`${esc(g.pre)}<span class="ex-gap">?</span>${esc(g.post)}`:esc(t)).join(' ');
   $('exBody').innerHTML=`<div class="ex-sent">${shown}</div><p class="quiz-sub">${esc(it.cs||'')}</p><div id="exOpts">${it.opts.map((o,k)=>`<button type="button" class="quiz-opt" data-k="${k}"><kbd>${k+1}</kbd>${esc(o.word)}</button>`).join('')}</div>`;
   $('exOpts').onclick=e=>{const b=e.target.closest('[data-k]');if(b)exAnswerChoice(+b.dataset.k);};exNav(false,true,false);}
@@ -3084,10 +3085,10 @@ function exFlushPending(){if(ex&&ex.pending){const pd=ex.pending;ex.pending=null
 function exNext(){if(!ex||!ex.answered)return;exFlushPending();if(ex.i<ex.items.length-1){ex.i++;exShow();}else exFinish();}
 function exFinish(){$('exRun').classList.add('hidden');const d=$('exDone');d.classList.remove('hidden');$('exProgress').style.width='100%';$('exCounter').textContent=EX_INFO[ex.type].title+' – hotovo';
  const n=ex.total,pct=n?Math.round(ex.correct/n*100):0,wrong=ex.wrong;
- d.innerHTML=`<div class="quiz-question">${pct>=90?'Výborně! 🎉':pct>=70?'Dobrá práce!':'Ještě to chce trénink.'}</div><p class="quiz-sub">${ex.type==='pairs'?'Napoprvé správně':'Správně'} ${ex.correct} z ${n} (${pct} %).${wrong.length?' Chybná slova najdeš i v Mých chybách.':''}</p>`
+ d.innerHTML=`<div class="quiz-question">${pct>=90?'Výborně! 🎉':pct>=70?'Dobrá práce!':'Ještě to chce trénink.'}</div><p class="quiz-sub">${ex.type==='pairs'?'Napoprvé správně':'Správně'} ${ex.correct} z ${n} (${pct} %).${wrong.length&&!ex.gram?' Chybná slova najdeš i v Mých chybách.':''}</p>`
   +(wrong.length?'<strong>K procvičení:</strong><ul class="dt-list">'+wrong.map(w=>`<li><b>${esc(w.word)}</b> – ${esc(w.cs)}</li>`).join('')+'</ul>':'')
   +`<div class="quiz-nav"><button type="button" id="exAgain">Znovu</button><button type="button" class="primary" id="exClose2">Zpět na Dnes</button></div>`;
- $('exAgain').onclick=exShowSetup;$('exClose2').onclick=goToday;$('exClose2').focus({preventScroll:true});}
+ $('exAgain').onclick=ex.gram?(t=>()=>openGrammar(t))(ex.type):exShowSetup;$('exClose2').onclick=goToday;$('exClose2').focus({preventScroll:true});}
 document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>openEx(b.dataset.ex));
 // --- v80: Přelož a vepiš (varianta Slož větu). Kontrola bez ohledu na velká písmena, interpunkci a zkrácené tvary;
 // při neshodě se zvýrazní rozdíly a tlačítko „Měl jsem to správně“ odpověď uzná. Výsledek se zapíše až při Další.
@@ -3179,6 +3180,134 @@ function openSpeakAI(){const r=speakAIWords();
  if(canShare)$('saiShare').onclick=()=>navigator.share({text:t}).catch(e=>{if(e&&e.name==='AbortError')return;speakAICopy(t).then(()=>msg('Sdílení nejde – text je zkopírovaný, vlož ho ručně.')).catch(()=>msg('Sdílení nejde – zkopíruj text ručně.'));});
 }
 $('openSpeakAI').onclick=openSpeakAI;
+// --- v88: Gramatika (Doplň slovo → Členy / Předpřítomný čas / Zrádná slova). Výsledky se NEzapisují do plánu opakování ani do Mých chyb.
+const GRAM_PERF=[
+["I ___ my keys, so I can't get into the house.","have lost","lost","Ztratil(a) jsem klíče, takže se nedostanu do domu.","Výsledek trvá teď (klíče pořád nemám) → předpřítomný čas."],
+["I ___ my keys yesterday, but I found them in the evening.","lost","have lost","Včera jsem ztratil(a) klíče, ale večer jsem je našel/našla.","„yesterday“ = ukončený čas v minulosti → minulý čas."],
+["She ___ in London since 2015.","has lived","lived","Žije v Londýně od roku 2015.","„since“ + děj trvá dodnes → předpřítomný čas (česky přítomný!)."],
+["She ___ in London from 2010 to 2015.","lived","has lived","V letech 2010 až 2015 žila v Londýně.","Ukončené období v minulosti → minulý čas."],
+["We ___ the film last night.","watched","have watched","Včera večer jsme se dívali na ten film.","„last night“ = konkrétní minulý čas → minulý čas."],
+["I'm not hungry. I ___ lunch.","have just had","just had","Nemám hlad. Právě jsem obědval(a).","„just“ (právě) → v britské angličtině předpřítomný čas."],
+["He ___ his homework yet.","hasn't finished","didn't finish","Ještě nedodělal úkol.","„yet“ (ještě / už) → předpřítomný čas."],
+["They ___ to Paris three times.","have been","went","Byli v Paříži třikrát.","Zkušenost za celý život, bez určení kdy → předpřítomný čas."],
+["They ___ to Paris in 2019.","went","have been","V roce 2019 jeli do Paříže.","Konkrétní rok v minulosti → minulý čas."],
+["I ___ him for ten years.","have known","knew","Znám ho deset let.","„for“ + stav trvá dodnes → předpřítomný čas (česky přítomný)."],
+["When ___ here?","did you arrive","have you arrived","Kdy jsi sem přijel(a)?","Otázka „When…?“ se ptá na konkrétní čas → minulý čas."],
+["My grandfather ___ in 2001.","died","has died","Můj dědeček zemřel v roce 2001.","Konkrétní rok → minulý čas."],
+["I ___ this film twice.","have seen","saw","Ten film jsem viděl(a) dvakrát.","Kolikrát dosud, bez určení kdy → předpřítomný čas."],
+["I ___ that film at the cinema last Saturday.","saw","have seen","Ten film jsem viděl(a) minulou sobotu v kině.","„last Saturday“ → minulý čas."],
+["It ___ all day, and it's still raining.","has been raining","rained","Prší celý den a pořád prší.","Děj začal dřív a trvá dodnes → předpřítomný průběhový čas."],
+["I ___ to the dentist two weeks ago.","went","have gone","Před dvěma týdny jsem byl(a) u zubaře.","„ago“ (před …) → vždy minulý čas."],
+["She ___ to Spain. She'll be back next week.","has gone","has been","Odjela do Španělska. Vrátí se příští týden.","„has gone“ = odjela a ještě tam je; „has been“ = byla tam a vrátila se."],
+["I ___ to Spain twice. I loved it.","have been","have gone","Ve Španělsku jsem byl(a) dvakrát. Moc se mi tam líbilo.","„have been to“ = byl(a) jsem tam a vrátil(a) se."],
+["We ___ each other since we were children.","have known","knew","Známe se od dětství.","„since“ + trvá dodnes → předpřítomný čas."],
+["How long ___ English? – Since September.","have you been learning","did you learn","Jak dlouho se učíš angličtinu? – Od září.","Učení pořád trvá („since September“) → předpřítomný průběhový čas."],
+["I ___ breakfast at seven o'clock this morning.","had","have had","Dnes ráno v sedm jsem snídal(a).","Konkrétní čas (v sedm) → minulý čas."],
+["I ___ three cups of coffee this morning, and it's only ten o'clock.","have had","had","Dnes ráno jsem už vypil(a) tři kávy, a je teprve deset.","Dopoledne ještě trvá → předpřítomný čas."],
+["Shakespeare ___ many famous plays.","wrote","has written","Shakespeare napsal mnoho slavných her.","Autor už nežije, období je uzavřené → minulý čas."],
+["She ___ two books, and now she's working on a third.","has written","wrote","Napsala dvě knihy a teď pracuje na třetí.","Výsledek dosud a pokračuje → předpřítomný čas."],
+["I ___ the tickets. Here they are.","have already bought","already bought","Lístky už jsem koupil(a). Tady jsou.","„already“ + výsledek je teď → předpřítomný čas."],
+["Did you enjoy the party? – Yes, we ___ a great time.","had","have had","Užili jste si večírek? – Ano, bylo to skvělé.","Večírek už skončil → minulý čas."],
+["This is the best meal I ___.","have ever eaten","ever ate","Tohle je nejlepší jídlo, jaké jsem kdy jedl(a).","Po 3. stupni („the best“) + ever → předpřítomný čas."],
+["It's the first time I ___ snow.","have seen","saw","Vidím sníh poprvé.","„It's the first time …“ → předpřítomný čas."],
+["I ___ my job last month and started a new one.","left","have left","Minulý měsíc jsem odešel/odešla z práce a začal(a) jinde.","„last month“ → minulý čas."],
+["Prices ___ a lot since last year.","have gone up","went up","Od loňska ceny hodně stouply.","„since“ → předpřítomný čas."],
+["When I was a child, I ___ in a small village.","lived","have lived","Když jsem byl(a) malý/malá, bydlel(a) jsem na malé vesnici.","Dětství je uzavřené období → minulý čas."],
+["We ___ for the bus for twenty minutes, and it still isn't here.","have been waiting","waited","Čekáme na autobus už dvacet minut a pořád nejede.","Čekání trvá dodnes → předpřítomný průběhový čas."],
+["He ___ his leg in a skiing accident last winter.","broke","has broken","Minulou zimu si zlomil nohu při lyžování.","„last winter“ → minulý čas."],
+["I ___ a horse.","have never ridden","never rode","Nikdy jsem nejel(a) na koni.","„never“ = nikdy v životě → předpřítomný čas."],
+["The train ___ ten minutes ago.","left","has left","Vlak odjel před deseti minutami.","„ago“ → minulý čas."],
+["Oh no! The train ___ – we've missed it!","has just left","just left","Ale ne! Vlak právě odjel – ujel nám!","„just“ → v britské angličtině předpřítomný čas."],
+["In 2020 they ___ to a new flat.","moved","have moved","V roce 2020 se přestěhovali do nového bytu.","Konkrétní rok → minulý čas."],
+["Have you finished the report? – Yes, I ___ it an hour ago.","finished","have finished","Dokončil(a) jsi tu zprávu? – Ano, před hodinou.","„an hour ago“ → minulý čas, i když otázka byla v předpřítomném."],
+["___ to Scotland?","Have you ever been","Did you ever go","Byl(a) jsi někdy ve Skotsku?","Ptáme se na zkušenost za celý život („ever“) → předpřítomný čas."],
+["She ___ me yet.","hasn't called","didn't call","Ještě mi nezavolala.","„yet“ → předpřítomný čas."]
+];
+const GRAM_FF=[
+["What's the ___ price of this flat?","current","actual","Jaká je aktuální cena tohoto bytu?","aktuální = current; actual = skutečný."],
+["The ___ cost was much higher than we expected.","actual","current","Skutečné náklady byly mnohem vyšší, než jsme čekali.","actual = skutečný; aktuální = current."],
+["We could ___ meet next week.","possibly","eventually","Eventuálně bychom se mohli sejít příští týden.","eventuálně = possibly / perhaps; eventually = nakonec."],
+["After three hours, we ___ found the hotel.","eventually","possibly","Po třech hodinách jsme hotel nakonec našli.","eventually = nakonec (po delší době)."],
+["Your new colleague is very ___.","nice","sympathetic","Tvůj nový kolega je moc sympatický.","sympatický = nice / likeable; sympathetic = soucitný, chápavý."],
+["She is very ___ and gets upset easily.","sensitive","sensible","Je velmi citlivá a snadno se rozruší.","citlivý = sensitive; sensible = rozumný."],
+["That was a very ___ decision.","sensible","sensitive","To bylo velmi rozumné rozhodnutí.","rozumný = sensible; sensitive = citlivý."],
+["My daughter goes to a ___ in Brno.","grammar school","gymnasium","Moje dcera chodí na gymnázium v Brně.","gymnázium ≈ grammar school; gym (gymnasium) = tělocvična, posilovna."],
+["There is a lot of ___ between the two shops.","competition","concurrence","Mezi těmi dvěma obchody je velká konkurence.","konkurence = competition; concurrence = souhlas, shoda (formálně)."],
+["The police ___ our passports at the border.","checked","controlled","Policie nám na hranici zkontrolovala pasy.","kontrolovat = check; control = řídit, ovládat."],
+["My father works in a car ___.","factory","fabric","Můj táta pracuje v továrně na auta.","továrna (fabrika) = factory; fabric = látka."],
+["My ___ is very strict.","boss","chef","Můj šéf je velmi přísný.","šéf = boss; chef = šéfkuchař."],
+["Can you give me the ___ for this cake?","recipe","receipt","Můžeš mi dát recept na ten dort?","recept na jídlo = recipe; receipt = účtenka."],
+["Keep the ___ in case you want to return the shoes.","receipt","recipe","Schovej si účtenku, kdybys chtěl(a) boty vrátit.","účtenka = receipt; recipe = recept na jídlo."],
+["I need a ___ for these tablets.","prescription","recipe","Potřebuju na tyhle prášky recept.","lékařský recept = prescription; recipe = recept na jídlo."],
+["He wore a ___ to the ball.","dinner jacket","smoking","Na ples si vzal smoking.","smoking = dinner jacket (americky tuxedo); smoking = kouření."],
+["We stayed at a ___ by the lake.","campsite","camping","Bydleli jsme v kempu u jezera.","kemp = campsite; camping = stanování (činnost)."],
+["Is there a ___ near the station?","car park","parking","Je u nádraží parkoviště?","parkoviště = car park (americky parking lot); parking = parkování."],
+["What ___ is your car?","make","mark","Jaká je značka tvého auta?","značka auta = make (u oblečení brand); mark = známka, skvrna."],
+["He lost all his money through ___.","gambling","hazard","O všechny peníze přišel hazardem.","hazard = gambling; hazard = nebezpečí, riziko."],
+["I've got a very sore throat – the doctor says it's ___.","tonsillitis","angina","Hrozně mě bolí v krku – doktor říká, že je to angína.","angína = tonsillitis; angina = onemocnění srdce."],
+["He doesn't like ___ of his work.","criticism","critic","Nemá rád kritiku své práce.","kritika = criticism; critic = kritik (člověk)."],
+["Take a ___ about the hotel.","brochure","prospect","Vezmi si prospekt o hotelu.","prospekt = brochure; prospect = vyhlídka."],
+["Can you open this ___ of beans?","tin","conserve","Můžeš otevřít tu konzervu fazolí?","konzerva = tin (americky can); conserve = zavařenina."],
+["Write the new words in your ___.","notebook","notes","Napiš si nová slovíčka do sešitu.","sešit = notebook; notes = poznámky."],
+["I bought a newspaper at the ___.","newsagent's","traffic","Koupil(a) jsem si noviny v trafice.","trafika = newsagent's; traffic = doprava, provoz."]
+];
+const GRAM_INFO={'g-art':{title:'Členy a / an / the'},'g-perf':{title:'Předpřítomný čas'},'g-ff':{title:'Zrádná slova'}};
+Object.assign(EX_INFO,{'g-art':{title:'Členy a / an / the',kind:''},'g-perf':{title:'Předpřítomný čas',kind:''},'g-ff':{title:'Zrádná slova',kind:''}});
+const GA_SUP=new Set('most least best worst biggest largest smallest oldest youngest highest longest tallest fastest cheapest easiest hardest nicest happiest closest nearest coldest hottest latest greatest richest strongest shortest newest quickest busiest deepest darkest finest safest simplest warmest'.split(' '));
+const GA_ORD=new Set('first second third fourth fifth last'.split(' '));
+const GA_ONE=new Set('sun moon world internet sky sea'.split(' '));
+const GA_SET=new Set('weather radio cinema theatre environment countryside'.split(' '));
+const GA_MISC=new Set('same only whole rest end past future'.split(' '));
+function gaCore(t){return String(t||'').toLowerCase().replace(/[’]/g,"'").replace(/^[^a-z0-9']+|[^a-z0-9']+$/g,'');}
+function gaAn(next){return /^[aeiou]/i.test(next)?'an':'a';}
+function gramArtCandidates(){const out={aan:[],the:[],afix:[]};
+ for(const w of words){for(const [s,cs] of [[w.sentence,w.sentence_cs],[w.ex2&&w.ex2.sentence,w.ex2&&w.ex2.sentence_cs]]){if(!s)continue;const T=s.split(/\s+/);
+  T.forEach((t,j)=>{const c=gaCore(t),nx=gaCore(T[j+1]),pv=gaCore(T[j-1]);if(!nx)return;
+   if(c==='a'||c==='an'){
+    let why=null;
+    if(['lot','few','little','bit','couple'].includes(nx))why='Ustálené spojení: a lot of, a few, a little, a bit, a couple of.';
+    else if(pv==='what'||pv==='such')why='What a …! / such a … – před podstatným jménem v jednotném čísle je a / an.';
+    else if(['once','twice','times'].includes(pv))why='Kolikrát za období: once a week, twice a day – „a“ tu znamená „za“.';
+    else if(pv==='half')why='half an hour = půl hodiny (h se nevyslovuje, proto an).';
+    if(why){out.afix.push({s,cs,j,right:c,opts:[c,'the','–'],why});return;}
+    let w2='„a“ před souhláskou ve výslovnosti, „an“ před samohláskou ve výslovnosti (a car, an apple).';
+    if(c==='a'&&/^[aeiou]/.test(nx))w2=`„${nx}“ začíná ve výslovnosti souhláskou (/j/ nebo /w/), proto a – jako a university.`;
+    if(c==='an'&&!/^[aeiou]/.test(nx))w2=`V „${nx}“ se h na začátku nevyslovuje, proto an – jako an hour.`;
+    out.aan.push({s,cs,j,right:c,opts:['a','an'],why:w2});return;}
+   if(c==='the'){let why=null;
+    if(GA_SUP.has(nx))why='Před 3. stupněm přídavného jména je vždy the (the best, the biggest).';
+    else if(GA_ORD.has(nx))why='Před řadovými číslovkami je the (the first, the last).';
+    else if(GA_ONE.has(nx))why='Věci, které jsou jen jedny, mají the (the sun, the world, the internet).';
+    else if(GA_SET.has(nx))why='Ustálená spojení s the: the weather, listen to the radio, go to the cinema / theatre.';
+    else if(GA_MISC.has(nx))why='Ustálená spojení s the: the same, the only, the whole, the rest, the end, in the past / future.';
+    else if(pv==='in'&&['morning','afternoon','evening'].includes(nx))why='Části dne: in the morning / afternoon / evening (ale at night).';
+    else if(pv==='at'&&nx==='moment')why='Ustálené spojení: at the moment = právě teď.';
+    if(why)out.the.push({s,cs,j,right:'the',opts:[gaAn(nx),'the','–'],why});}
+  });}}
+ return out;}
+function gramItems(type){
+ if(type==='g-perf'||type==='g-ff'){const src=type==='g-perf'?GRAM_PERF:GRAM_FF;return shuffle(src.slice()).slice(0,10).map(([s,right,wrong,cs,why])=>({s,right,opts:shuffle([right,wrong]),cs,why,full:s.replace('___',right)}));}
+ const c=gramArtCandidates(),pick=(a,n)=>shuffle(a.slice()).slice(0,n);
+ const list=pick(c.aan,4).concat(pick(c.the,4),pick(c.afix,2));
+ return shuffle(list).map(x=>{const T=x.s.split(/\s+/),t=T[x.j],m=t.match(/^([^A-Za-z']*)(.*?)([^A-Za-z']*)$/),cap=/^[A-Z]/.test(m[2]);
+  const shown=T.map((u,k)=>k===x.j?`${esc(m[1])}<span class="ex-gap">?</span>${esc(m[3])}`:esc(u)).join(' ');
+  const full=T.map((u,k)=>k===x.j?`${esc(m[1])}<b class="ex-hit">${esc(m[2])}</b>${esc(m[3])}`:esc(u)).join(' ');
+  return {s:x.s,shown,fullHtml:full,right:x.right,opts:shuffle(x.opts.slice()).map(o=>cap&&o!=='–'?o[0].toUpperCase()+o.slice(1):o),rightShown:cap?x.right[0].toUpperCase()+x.right.slice(1):x.right,cs:x.cs||'',why:x.why,full:x.s};});}
+function openGrammar(type){ex={type};const info=EX_INFO[type];$('exTitle').textContent=info.title;$('exOverlay').setAttribute('aria-label',info.title);$('exOverlay').hidden=false;document.body.style.overflow='hidden';
+ const items=gramItems(type);ex={type,gram:true,i:0,correct:0,total:0,wrong:[],answered:false,items};
+ $('exSetup').classList.add('hidden');$('exDone').classList.add('hidden');$('exRun').classList.remove('hidden');exShow();}
+function gramShow(it){
+ const sent=it.shown||esc(it.s).replace('___','<span class="ex-gap">?</span>');
+ $('exBody').innerHTML=`<div class="ex-sent">${sent}</div><p class="quiz-sub">${esc(it.cs||'')}</p><div id="exOpts">${it.opts.map((o,k)=>`<button type="button" class="quiz-opt" data-k="${k}"><kbd>${k+1}</kbd>${o==='–'?'– (bez členu)':esc(o)}</button>`).join('')}</div>`;
+ $('exOpts').onclick=e=>{const b=e.target.closest('[data-k]');if(b)gramAnswer(+b.dataset.k);};exNav(false,false,false);}
+function gramAnswer(k){if(!ex||ex.answered)return;const it=ex.items[ex.i],right=it.opts.findIndex(o=>o.toLowerCase()===String(it.rightShown||it.right).toLowerCase()),ok=k===right;ex.answered=true;
+ document.querySelectorAll('#exOpts .quiz-opt').forEach((b,j)=>{b.disabled=true;if(j===right)b.classList.add('correct');else if(j===k)b.classList.add('wrong');});
+ ex.total++;if(ok)ex.correct++;else ex.wrong.push({word:it.full,cs:it.why});$('exScore').textContent=`Správně: ${ex.correct}`;
+ const full=it.fullHtml||esc(it.s).replace('___',`<b class="ex-hit">${esc(it.right)}</b>`);
+ exFbShow(exFbRow(ok?'✓ Správně!':'✗ Správně je: '+(it.rightShown||it.right),ok,it.full)+`<div class="ex-full">${full}</div><p class="note" style="margin:6px 0 0">💡 ${esc(it.why)}</p>`,it.full);}
+document.querySelector('[data-ex="gap"]').onclick=()=>{const s=v77Sheet('gapChoice','<h2 style="margin:0 0 12px;font-size:1.1rem;text-align:center">Doplň slovo</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" id="gcWord" style="'+V77BTN+'">✏️ Slovo do věty<span class="chip-sub">slovní zásoba</span></button><button type="button" id="gcArt" style="'+V77BTN+'">🔤 Členy<span class="chip-sub">a / an / the</span></button><button type="button" id="gcPerf" style="'+V77BTN+'">⏳ Předpřítomný čas<span class="chip-sub">have done × did</span></button><button type="button" id="gcFf" style="'+V77BTN+'">🎭 Zrádná slova<span class="chip-sub">aktuální ≠ actual</span></button></div><button type="button" class="link-btn" data-close style="margin:12px auto 0;display:block">Zrušit</button>');
+ $('gcWord').onclick=()=>{s.close();openEx('gap');};$('gcArt').onclick=()=>{s.close();openGrammar('g-art');};$('gcPerf').onclick=()=>{s.close();openGrammar('g-perf');};$('gcFf').onclick=()=>{s.close();openGrammar('g-ff');};try{$('gcWord').focus({preventScroll:true});}catch(e){}};
+
 // --- v84: Opakuj po mně (diktafon). Nahrávka zůstává jen v zařízení a po přechodu na další větu nebo zavření se zahodí.
 // Mikrofon se po každém nahrání úplně vypne (iPhone jinak může přehrávat potichu). Hodnocení neovlivní plán opakování.
 var rp=null;const rpAudio=new Audio();try{rpAudio.setAttribute('playsinline','');}catch(e){}
@@ -3228,6 +3357,7 @@ $('closeEx').onclick=closeEx;$('exStart').onclick=exStart;$('exNext').onclick=ex
 $('exSkip').onclick=()=>{if(!ex||ex.answered)return;if(ex.type==='write')exCheckWrite(true);else if(ex.type==='order')exCheckOrder(true);else exAnswerChoice(-1);};
 document.addEventListener('keydown',e=>{if($('exOverlay').hidden||!ex||!ex.items||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Enter'&&ex.answered&&!['exNext','exNext2','exSay'].includes(document.activeElement&&document.activeElement.id)){e.preventDefault();exNext();return;}
+ if(!ex.answered&&ex.gram&&/^[1-3]$/.test(e.key)&&ex.items[ex.i]&&+e.key<=ex.items[ex.i].opts.length){e.preventDefault();gramAnswer(+e.key-1);return;}
  if(!ex.answered&&(ex.type==='gap'||ex.type==='listen')&&/^[1-4]$/.test(e.key)){e.preventDefault();exAnswerChoice(+e.key-1);}});
 $('listenPlay').onclick=()=>{if(listen.playing)listenStop();else if(listen.items.length)listenRun();};
 $('listenNext').onclick=()=>{if(!listen.items.length)return;const was=listen.playing;listenStop();listen.i=Math.min(listen.i+1,listen.items.length-1);listenShow(listen.items[listen.i],listenDirAt(listen.i),false);if(was)listenRun();};
@@ -3620,8 +3750,10 @@ document.addEventListener('keydown',e=>{
 </script><script>
 /* v42: okno „Co je nového“ – po aktualizaci s výraznými změnami se jednou zobrazí popis. */
 (function(){
- var VER=87,KEY='karticky-seen-ver';
- var NEWS=[{v:87,major:true,items:[
+ var VER=88,KEY='karticky-seen-ver';
+ var NEWS=[{v:88,major:true,items:[
+  'Gramatika na typické chyby Čechů: dlaždice Doplň slovo teď nabízí i 🔤 Členy (a / an / the), ⏳ Předpřítomný čas (have done × did) a 🎭 Zrádná slova (aktuální ≠ actual). Po každé odpovědi krátké vysvětlení česky; do plánu opakování se nepočítá.'
+ ]},{v:87,major:true,items:[
   'Kartičky pro ovládání palcem: Otočit kartičku je dole na stejném místě jako hodnocení a tlačítka jsou větší. Neumím je teď vlevo a Umím vpravo (šipky na Macu: ← Neumím, → Umím).',
   'Nastavení → Velikost písma: normální, větší nebo největší (jen pro toto zařízení). V tmavém vzhledu jsou šedé texty čitelnější.'
  ]},{v:86,major:true,items:[
