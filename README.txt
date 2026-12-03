@@ -1,4 +1,13 @@
-Anglické kartičky – verze v80
+Anglické kartičky – verze v81
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt. V Supabase se nic nemění.
+
+NOVÉ VE v81 (bez okna „Co je nového“)
+- Oprava: tlačítko ↻ Obnovit (v80) zůstalo viset na „Ukládám…“ (na iPhonu bez reakce) – volalo funkci, která
+  je dostupná jen uvnitř jiné části kódu. Teď uloží změny a aplikaci znovu načte.
+
+==============================================================
+Předchozí verze: v80
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
 
