@@ -1,4 +1,24 @@
-Anglické kartičky – verze v79
+Anglické kartičky – verze v80
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
+
+NOVÉ VE v80 (s oknem „Co je nového“)
+- Vráceno z v77 (27. 11.), které 1. 12. přepsala jiná v77 z v76: dlaždice 🗣️ Mluv s AI (text pro hlasový chat
+  v ChatGPT / Claude, Kopírovat + Sdílet, max. 10 slov: dnešní nová + k opakování), odkaz „Procvič mluvení s AI“
+  v Hotovo u Nových slov a spojená dlaždice Poslech (výběr Bez rukou / Poslech vět).
+- Slož větu: po klepnutí výběr Složit ze slov / Přeložit a vepsat. Přeložit a vepsat: česká věta → napsat anglicky;
+  kontrola bez ohledu na velká písmena, interpunkci a zkrácené tvary (don't = do not, it's = it is…); při neshodě
+  zvýrazněné rozdíly a „✓ Měl jsem to správně“ (uzná odpověď; výsledek se zapíše až při Další). 💡 Nápověda = počet
+  slov a první písmena. Výsledky jdou do opakování a Mých chyb jako u ostatních cvičení.
+- Projít znovu: po „Hotovo!“ u Dnešních nových slov a u Opakování tlačítka „🔁 Projít znovu všechna (N)“ a
+  „Jen ta, co jsem nevěděl (N)“ (podle posledního dnešního hodnocení; jen v tomto zařízení). Hodnocení platí
+  podle běžných pravidel (Umím u slova, které není na řadě, plán nemění; Neumím → za 10 min).
+- Dnes: tlačítko ↻ Obnovit vpravo na řádku „Den … · … dní v řadě“ (na úzkých telefonech jen ↻). Nejdřív odešle
+  rozpracované změny (nejvýš 3 s), pak aplikaci znovu načte. Řádek „Dnešní slova máš hotová ✓“ zrušen.
+- Automatický poslech: pauza mezi slovem a větou 1 s (dřív 1,5 s).
+
+==============================================================
+Předchozí verze: v79
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
 
