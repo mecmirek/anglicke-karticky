@@ -1,4 +1,21 @@
-Anglické kartičky – verze v78
+Anglické kartičky – verze v79
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
+
+NOVÉ VE v79 (s oknem „Co je nového“)
+- Kartička se otáčí jen tlačítkem Otočit kartičku (na Macu i mezerníkem); klepnutí jinam na kartičku ji neotočí.
+- 🔊 Automaticky přehrát slovo a větu: zaškrtávací políčko v nastavení kartiček (nad Celkovým postupem), platí jen
+  pro dané zařízení. Po zobrazení anglické strany: po 1 s slovo, po jeho dokončení a 1,5 s pauze ukázková věta.
+  Směr česky → anglicky: až po otočení kartičky. Ruční 🔊, jiná kartička nebo odchod z kartiček přehrávání zruší.
+  Platí ve všech režimech kartiček.
+- Hlasy Google předem: po přihlášení / návratu do aplikace se na pozadí stáhnou nahrávky dnešních nových slov
+  (slovo, ukázková věta, další příklady). Při zapnutém automatickém poslechu i slova na řadě k opakování.
+  Stahuje se jen to, co v zařízení ještě není; neschválený účet, vypnuté hlasy Google a offline nestahují nic.
+- Slovesa F · Spoj tvary: tvary se musí ťukat v pořadí 1. → 2. → 3. tvar; vybrané dlaždice ukazují číslo 1/2/3.
+  Správné sloveso ve špatném pořadí se počítá jako chyba.
+
+==============================================================
+Předchozí verze: v78
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud).
 
