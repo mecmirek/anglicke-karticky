@@ -1,3 +1,27 @@
+Anglické kartičky – verze v85
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
+Jen u balíčku z e-mailu: sw.js.txt před nahráním přejmenuj na sw.js (Gmail blokuje přílohy .js).
+Ostatní soubory (*.sql, tts_funkce.ts, test_aplikace.js) na GitHub nepatří – jsou záloha a nástroj pro vývoj.
+
+NOVÉ VE v85 (s oknem „Co je nového“)
+- Opakování (SRS): přihrádky 10 min, 1, 3, 7, 14, 30, 60 a 120 dní (přibyly 60 a 120 dní; platí i pro opakování sloves).
+- Mírnější Neumím: slovo se vrátí o 2 přihrádky (120→30, 60→14, 30→7, 14→3, 7→1 den); slova z přihrádek 10 min,
+  1 den a 3 dny dál za 10 minut. Hodnocení zůstává „Neumím“ (režim Pouze Neumím, Projít znovu). Totéž platí pro chybu
+  v kvízu a cvičeních. ensureSrs už neresetuje slovo s Neumím na 10 min, když má vyšší přihrádku.
+  Pozor: dokud některé zařízení běží na starší verzi, může tam slovo s Neumím ukázat znovu za 10 min (při synchronizaci
+  vyhraje novější plán z účtu) – stačí aktualizovat obě zařízení.
+- Pokrok: přehled přihrádek má i 60 a 120 dní.
+- ✍️ Psát odpověď (česky → anglicky): zaškrtávací políčko v nastavení kartiček, jen pro toto zařízení (výchozí vypnuto).
+  Ve směru česky → anglicky se na líci kartičky ukáže pole pro anglické slovo: Enter = kontrola, druhý Enter = další.
+  Správně napsané se uloží jako Umím (u slova, které není na řadě, plán nemění), jinak ukáže správnou odpověď a hodnotíš sám.
+- Úroveň B1/B2 (Nastavení → Moje úroveň): na rubu kartičky pod ukázkovou větou i druhá věta (ex2) s 🔊;
+  překlad se ukáže spolu s „Ukázat překlad“. Kartička se nezvětšuje.
+- sw.js: CACHE_VERSION karticky-v98, verze v.85.
+
+==============================================================
+Předchozí verze: v84
+
 Anglické kartičky – verze v84
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
