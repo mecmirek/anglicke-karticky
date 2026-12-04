@@ -1,3 +1,19 @@
+Anglické kartičky – verze v90
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.
+Jen u balíčku z e-mailu: sw.js.txt před nahráním přejmenuj na sw.js (Gmail blokuje přílohy .js).
+Ostatní soubory (*.sql, tts_funkce.ts, test_aplikace.js) na GitHub nepatří – jsou záloha a nástroj pro vývoj.
+
+NOVÉ VE v90 (bez okna „Co je nového“)
+- Automatický poslech (kartičky): prodleva od zobrazení anglické strany do slova 0,5 s (dřív 1 s) a od konce slova
+  do ukázkové věty 0,5 s (dřív 1 s). Funkce autoListenCheck.
+- Rub kartičky: 🔊 a 🎙 už nejsou vedle ukázkové věty, ale pod ní (pod výslovností) jako popsaná tlačítka
+  „🔊 Poslech“ a „🎙 Opakuj po mně“ (řádek .ex-tools, třída .pill-btn); věta má celou šířku. Id backSpeak/backRepeat beze změny.
+- sw.js: CACHE_VERSION karticky-v103, verze v.90.
+
+==============================================================
+Předchozí verze: v89
+
 Anglické kartičky – verze v89
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění
