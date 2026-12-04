@@ -1,3 +1,27 @@
+Anglické kartičky – verze v89
+
+CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění
+(níže uvedené SQL už bylo 4. 12. spuštěno).
+Jen u balíčku z e-mailu: sw.js.txt před nahráním přejmenuj na sw.js (Gmail blokuje přílohy .js).
+Ostatní soubory (*.sql, tts_funkce.ts, test_aplikace.js) na GitHub nepatří – jsou záloha a nástroj pro vývoj.
+
+NOVÉ VE v89 (bez okna „Co je nového“) – údržba Supabase, aplikace se funkčně nemění
+- Kontrola zabezpečení 4. 12. 2026 (Supabase → Advisors → Security Advisor): 0 chyb.
+  Opraveno: triggerové funkce typu SECURITY DEFINER už nejdou volat přímo:
+    revoke execute on function public.tts_allowed_new_user() from public, anon, authenticated;
+    revoke execute on function public.word_requests_daily_limit() from public, anon, authenticated;
+  (doplněno do supabase_tts.sql a supabase_word_requests.sql)
+  Ponecháno záměrně: „Leaked Password Protection Disabled“ (Auth; na bezplatném tarifu nejspíš nejde zapnout)
+  a „RLS Enabled No Policy“ u tts_usage (tabulku smí číst a zapisovat jen funkce tts přes service role).
+- Záloha dat 4. 12. 2026: Table Editor → ⋮ u tabulky → Export data → Export table as CSV pro user_state (nejdůležitější),
+  verb_practice_answers, word_requests, tts_allowed a card_progress; spolu s *.sql a tts_funkce.ts ve složce
+  „Záloha Supabase RRRR-MM-DD“. Bezplatný tarif nemá automatické zálohy → opakovat zhruba jednou měsíčně.
+  CSV obsahují e-maily a postup uživatelů – neposílat dál.
+- sw.js: CACHE_VERSION karticky-v102, verze v.89.
+
+==============================================================
+Předchozí verze: v88
+
 Anglické kartičky – verze v88
 
 CO NAHRÁT NA GITHUB: index.html, sw.js a README.txt (do stejné složky jako dosud). V Supabase se nic nemění.

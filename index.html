@@ -522,7 +522,7 @@ body{font-size:1rem}
 .back-ex2{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.back-ex2 .sentence-en{font-size:.95em}
 .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rp-grid button,#rpBox button{min-height:48px;font-weight:650}#rpBox .rp-recording{background:#b4232a;border-color:#b4232a;color:#fff}
 .again-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}.again-row button{font-size:.92rem}
-</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.88</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
+</style></head><body class="view-today"><header><h1><span class="app-title">Anglické kartičky</span> <span class="app-ver" id="appVer">v.89</span></h1><div class="head-tools"><button type="button" class="sync-badge" id="syncBadge" title="Synchronizace mezi zařízeními">☁ Přihlásit</button><button type="button" id="openSettings" aria-label="Nastavení" title="Nastavení">⚙</button></div></header>
 <div class="lesson-launch"><button type="button" class="primary" id="openIrregularLesson">📘 Otevřít lekci nepravidelných sloves</button></div>
 <div id="irregularLessonOverlay" class="lesson-overlay" hidden role="dialog" aria-modal="false" aria-label="Lekce nepravidelných sloves">
   <div class="lesson-overlay-bar irregular-outer-bar"><strong>Angličtina A2 – nepravidelná slovesa</strong><button type="button" id="closeIrregularLesson">← Zpět</button></div>
@@ -3750,8 +3750,10 @@ document.addEventListener('keydown',e=>{
 </script><script>
 /* v42: okno „Co je nového“ – po aktualizaci s výraznými změnami se jednou zobrazí popis. */
 (function(){
- var VER=88,KEY='karticky-seen-ver';
- var NEWS=[{v:88,major:true,items:[
+ var VER=89,KEY='karticky-seen-ver';
+ var NEWS=[{v:89,major:false,items:[
+  'Údržba: kontrola zabezpečení a záloha databáze (v aplikaci se nic nemění).'
+ ]},{v:88,major:true,items:[
   'Gramatika na typické chyby Čechů: dlaždice Doplň slovo teď nabízí i 🔤 Členy (a / an / the), ⏳ Předpřítomný čas (have done × did) a 🎭 Zrádná slova (aktuální ≠ actual). Po každé odpovědi krátké vysvětlení česky; do plánu opakování se nepočítá.'
  ]},{v:87,major:true,items:[
   'Kartičky pro ovládání palcem: Otočit kartičku je dole na stejném místě jako hodnocení a tlačítka jsou větší. Neumím je teď vlevo a Umím vpravo (šipky na Macu: ← Neumím, → Umím).',
